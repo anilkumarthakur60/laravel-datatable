@@ -1,0 +1,7 @@
+# Consumed by orchestra/testbench, and, through it, by larastan, whose analysis
+# boots a bare Testbench application. Registering the package's own provider is
+# what makes `datatable::` view and translation names resolve during static
+# analysis exactly as they do at runtime; without it every `view('datatable::…')`
+# fails the `view-string` check.
+providers:
+  - Anil\DataTable\DataTableServiceProvider

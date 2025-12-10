@@ -1,0 +1,19 @@
+# Composer
+/vendor/
+/composer.lock
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+
+# Documentation site
+/docs/node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+
+# Local tooling and operating-system files
+/.idea/
+/.vscode/
+/.ai/mcp/mcp.json
+.DS_Store
+Thumbs.db

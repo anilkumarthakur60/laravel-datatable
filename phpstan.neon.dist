@@ -1,0 +1,22 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+
+    paths:
+        - src
+        # HasImporting is opt-in and unused in src/, so PHPStan would
+        # skip its body entirely. Analysing one table that does use it puts the
+        # whole trait under the same level 6 rules as the rest of the package.
+        # (The rest of tests/Fixtures stays out for an unrelated reason: several
+        # tables return Builder<ConcreteModel> from query(), which the invariant
+        # Builder<Model> contract on DataTableComponent rejects.)
+        - tests/Fixtures/ImportableAuthorsTable.php
+
+    # The package is a library: it declares abstract components that host apps
+    # extend, so a few framework-shaped dynamic calls are unavoidable.
+    ignoreErrors:
+        - identifier: missingType.generics
+
+    treatPhpDocTypesAsCertain: false
