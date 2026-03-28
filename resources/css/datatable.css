@@ -1,0 +1,2219 @@
+/*
+ * datatable.css: framework-independent styling for Anil\DataTable.
+ *
+ * Everything is scoped under `.dt-wrapper` so it never leaks into the host
+ * application and so the host's CSS framework cannot clobber it. Re-theme the
+ * component by overriding the custom properties on `.dt-wrapper` (or a parent)
+ * in your own stylesheet: no markup changes required. Example:
+ *
+ *   .dt-wrapper { --dt-color-primary: #6d28d9; --dt-radius: 12px; }
+ */
+
+.dt-wrapper {
+    /*
+     * ── Palette ─────────────────────────────────────────────────────────────
+     * Neutral-slate foundation + a monochrome (slate-900) accent, so the table
+     * carries no brand colour of its own and sits cleanly inside any host
+     * palette. To re-theme, override one variable: the rest follow:
+     *
+     *   .dt-wrapper { --dt-color-primary: #4f46e5; --dt-color-primary-subtle: #eef2ff; }
+     *
+     * Semantic colours (success/danger/warning/info) use Tailwind-grade hues
+     * with light "-subtle" tints for soft backgrounds.
+     */
+    --dt-color-primary: #0f172a; /* slate-900: monochrome accent */
+    --dt-color-primary-contrast: #ffffff;
+    --dt-color-primary-subtle: #f1f5f9; /* slate-100 */
+
+    --dt-color-secondary: #64748b; /* slate-500 */
+    --dt-color-secondary-contrast: #ffffff;
+    --dt-color-secondary-subtle: #f1f5f9;
+
+    /*
+     * The 500/600 steps this used to ship measured 3.15–3.68:1 against white
+     * text at badge/button sizes, i.e. below the 4.5:1 that non-large text
+     * requires (finding A10). These are the 700 steps: visually equivalent,
+     * 4.6–4.8:1 with white on top.
+     */
+    --dt-color-success: #15803d; /* green-700 : #fff on this = 4.83 */
+    --dt-color-success-contrast: #ffffff;
+    --dt-color-success-subtle: #f0fdf4; /* green-50 */
+
+    --dt-color-danger: #b91c1c; /* red-700   : #fff on this = 6.35 */
+    --dt-color-danger-contrast: #ffffff;
+    --dt-color-danger-subtle: #fef2f2; /* red-50 */
+
+    --dt-color-warning: #b45309; /* amber-700 : #fff on this = 4.62 */
+    --dt-color-warning-contrast: #ffffff;
+    --dt-color-warning-subtle: #fffbeb; /* amber-50 */
+
+    --dt-color-info: #0e7490; /* cyan-700  : #fff on this = 4.76 */
+    --dt-color-info-contrast: #ffffff;
+    --dt-color-info-subtle: #ecfeff; /* cyan-50 */
+
+    /*
+     * Separate "on a light tint" tokens. A hue dark enough for white text on it
+     * is still too light *as* text on a -subtle background: #15803d on #f0fdf4
+     * is 4.06:1. These are the 900 steps, 8–10:1 on their own tints, and they
+     * are what .dt-text--* and .dt-alert--* use.
+     */
+    --dt-color-primary-text: var(--dt-color-primary);
+    --dt-color-secondary-text: #475569; /* slate-600: 7.06 on #fff */
+    --dt-color-success-text: #14532d; /* green-900 : 9.87 on #f0fdf4 */
+    --dt-color-danger-text: #991b1b; /* red-900   : 8.19 on #fef2f2 */
+    --dt-color-warning-text: #78350f; /* amber-900 : 8.72 on #fffbeb */
+    --dt-color-info-text: #164e63; /* cyan-900  : 8.63 on #ecfeff */
+    --dt-color-light-text: var(--dt-text);
+    --dt-color-dark-text: var(--dt-color-dark);
+
+    --dt-color-light: #f1f5f9;
+    --dt-color-light-contrast: #1e293b;
+    --dt-color-light-subtle: #f8fafc;
+
+    --dt-color-dark: #0f172a;
+    --dt-color-dark-contrast: #ffffff;
+    --dt-color-dark-subtle: #e2e8f0;
+
+    /* ── Surfaces / text / lines (slate neutrals) ──────────────────────────── */
+    --dt-surface: #ffffff;
+    --dt-bg-muted: #f8fafc; /* slate-50 */
+    --dt-header-bg: #f8fafc;
+    --dt-border: #e2e8f0; /* slate-200 */
+    --dt-border-strong: #cbd5e1; /* slate-300 */
+    --dt-text: #1e293b; /* slate-800 */
+    --dt-text-muted: #64748b; /* slate-500 */
+    --dt-row-hover: rgba(15, 23, 42, 0.04);
+    --dt-ring: rgba(15, 23, 42, 0.14); /* focus ring (neutral so it works for any accent) */
+    --dt-overlay-bg: rgba(255, 255, 255, 0.7); /* loading overlay scrim */
+
+    /* ── Shape / depth / type ──────────────────────────────────────────────── */
+    --dt-radius: 8px;
+    --dt-radius-sm: 5px;
+    --dt-radius-pill: 999px;
+    --dt-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --dt-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+    --dt-font-size: 0.9rem;
+    --dt-font-size-sm: 0.8rem;
+    --dt-spacer: 1rem;
+
+    /* ── Stacking ──────────────────────────────────────────────────────────── */
+    --dt-z-sticky: 10;
+    --dt-z-overlay: 20;
+    --dt-z-dropdown: 1080;
+    --dt-z-popover: 1090;
+    --dt-z-modal: 1100;
+
+    /* ── Focus ─────────────────────────────────────────────────────────────── */
+    --dt-focus-width: 2px;
+    --dt-focus-color: var(--dt-color-primary);
+
+    /* ── Switch knob ───────────────────────────────────────────────────────── */
+    --dt-switch-knob: #ffffff;
+    --dt-switch-knob-checked: var(--dt-color-primary-contrast);
+
+    /*
+     * ── Direction ──────────────────────────────────────────────────────────
+     * Everything else uses logical properties; `translate` and
+     * `transform-origin` have no logical form, so they read these instead.
+     */
+    --dt-dir: 1;
+    --dt-origin-x: left;
+
+    color: var(--dt-text);
+    font-family: var(--dt-font-family, inherit);
+    font-size: var(--dt-font-size);
+    line-height: 1.45;
+    box-sizing: border-box;
+}
+
+[dir="rtl"] .dt-wrapper,
+.dt-wrapper[dir="rtl"] {
+    --dt-dir: -1;
+    --dt-origin-x: right;
+}
+
+.dt-wrapper *,
+.dt-wrapper *::before,
+.dt-wrapper *::after {
+    box-sizing: border-box;
+}
+
+/*
+ * ── Dark mode ───────────────────────────────────────────────────────────────
+ * Light is the default. Dark turns on through any of these, no markup changes:
+ *   • host frameworks:  <html class="dark">            (Tailwind)
+ *                       <html data-bs-theme="dark">    (Bootstrap 5.3)
+ *                       <html data-theme="dark">       (generic)
+ *   • package class:    <div class="dt-wrapper dt-dark">      (force dark)
+ *                       <div class="dt-wrapper dt-light">     (force light)
+ *   • follow the OS:    <div class="dt-wrapper dt-auto">
+ * Only the variables change: every component re-themes automatically. Override
+ * any of these in your own CSS to fine-tune the dark palette.
+ */
+.dt-wrapper.dt-dark,
+.dt-dark .dt-wrapper,
+.dark .dt-wrapper,
+[data-theme="dark"] .dt-wrapper,
+[data-bs-theme="dark"] .dt-wrapper {
+    /* Without this the browser keeps painting its own chrome light: the page-size
+       <select> popup, the date-filter picker, text-input carets and the scroll
+       bars all stay white inside a dark table. */
+    color-scheme: dark;
+
+    --dt-color-primary: #e2e8f0; /* light accent on dark */
+    --dt-color-primary-contrast: #0f172a;
+    --dt-color-primary-subtle: #334155; /* slate-700 */
+
+    --dt-color-secondary: #64748b;
+    --dt-color-secondary-contrast: #f8fafc;
+    --dt-color-secondary-subtle: #334155;
+
+    --dt-color-success: #22c55e;
+    --dt-color-success-contrast: #052e16;
+    --dt-color-success-subtle: #0f2a1a;
+
+    --dt-color-danger: #f87171;
+    --dt-color-danger-contrast: #450a0a;
+    --dt-color-danger-subtle: #2c1416;
+
+    --dt-color-warning: #fbbf24;
+    --dt-color-warning-contrast: #451a03;
+    --dt-color-warning-subtle: #2e2008;
+
+    --dt-color-info: #38bdf8;
+    --dt-color-info-contrast: #082f49;
+    --dt-color-info-subtle: #0c2a38;
+
+    --dt-color-light: #334155;
+    --dt-color-light-contrast: #f8fafc;
+    --dt-color-light-subtle: #1e293b;
+
+    --dt-color-dark: #e2e8f0;
+    --dt-color-dark-contrast: #0f172a;
+    --dt-color-dark-subtle: #334155;
+
+    --dt-surface: #1e293b; /* slate-800: card */
+    --dt-bg-muted: #0f172a; /* slate-900: toolbar/header/footer */
+    --dt-header-bg: #0f172a;
+    --dt-border: #334155; /* slate-700 */
+    --dt-border-strong: #475569; /* slate-600 */
+    --dt-text: #e2e8f0; /* slate-200 */
+    --dt-text-muted: #94a3b8; /* slate-400 */
+    --dt-row-hover: rgba(226, 232, 240, 0.05);
+    --dt-ring: rgba(148, 163, 184, 0.35);
+    --dt-overlay-bg: rgba(15, 23, 42, 0.72);
+
+    --dt-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.4),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+    --dt-shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.55);
+
+    /* Dark mode's semantic hues already clear 4.5:1 as text, so they alias. */
+    --dt-color-primary-text: var(--dt-color-primary);
+    --dt-color-secondary-text: #94a3b8;
+    --dt-color-success-text: var(--dt-color-success);
+    --dt-color-danger-text: var(--dt-color-danger);
+    --dt-color-warning-text: var(--dt-color-warning);
+    --dt-color-info-text: var(--dt-color-info);
+    --dt-color-light-text: var(--dt-color-light);
+    --dt-color-dark-text: var(--dt-color-dark);
+
+    /* The knob has to be visible against a *light* checked track in dark mode. */
+    --dt-switch-knob: var(--dt-surface);
+    --dt-switch-knob-checked: var(--dt-color-primary-contrast);
+}
+
+/* Explicit light wins even inside a dark host context */
+.dt-wrapper.dt-light,
+.dt-light .dt-wrapper,
+[data-bs-theme="light"] .dt-wrapper,
+[data-theme="light"] .dt-wrapper {
+    color-scheme: light;
+}
+
+/* Opt-in: follow the operating-system preference */
+@media (prefers-color-scheme: dark) {
+    .dt-wrapper.dt-auto,
+    .dt-auto .dt-wrapper {
+        color-scheme: dark;
+
+        --dt-color-primary: #e2e8f0;
+        --dt-color-primary-contrast: #0f172a;
+        --dt-color-primary-subtle: #334155;
+
+        --dt-color-secondary: #64748b;
+        --dt-color-secondary-contrast: #f8fafc;
+        --dt-color-secondary-subtle: #334155;
+
+        --dt-color-success: #22c55e;
+        --dt-color-success-contrast: #052e16;
+        --dt-color-success-subtle: #0f2a1a;
+
+        --dt-color-danger: #f87171;
+        --dt-color-danger-contrast: #450a0a;
+        --dt-color-danger-subtle: #2c1416;
+
+        --dt-color-warning: #fbbf24;
+        --dt-color-warning-contrast: #451a03;
+        --dt-color-warning-subtle: #2e2008;
+
+        --dt-color-info: #38bdf8;
+        --dt-color-info-contrast: #082f49;
+        --dt-color-info-subtle: #0c2a38;
+
+        --dt-color-light: #334155;
+        --dt-color-light-contrast: #f8fafc;
+        --dt-color-light-subtle: #1e293b;
+
+        --dt-color-dark: #e2e8f0;
+        --dt-color-dark-contrast: #0f172a;
+        --dt-color-dark-subtle: #334155;
+
+        --dt-surface: #1e293b;
+        --dt-bg-muted: #0f172a;
+        --dt-header-bg: #0f172a;
+        --dt-border: #334155;
+        --dt-border-strong: #475569;
+        --dt-text: #e2e8f0;
+        --dt-text-muted: #94a3b8;
+        --dt-row-hover: rgba(226, 232, 240, 0.05);
+        --dt-ring: rgba(148, 163, 184, 0.35);
+        --dt-overlay-bg: rgba(15, 23, 42, 0.72);
+
+        --dt-shadow:
+            0 1px 3px rgba(0, 0, 0, 0.4),
+            0 1px 2px rgba(0, 0, 0, 0.3);
+        --dt-shadow-lg: 0 12px 34px rgba(0, 0, 0, 0.55);
+
+        --dt-color-primary-text: var(--dt-color-primary);
+        --dt-color-secondary-text: #94a3b8;
+        --dt-color-success-text: var(--dt-color-success);
+        --dt-color-danger-text: var(--dt-color-danger);
+        --dt-color-warning-text: var(--dt-color-warning);
+        --dt-color-info-text: var(--dt-color-info);
+        --dt-color-light-text: var(--dt-color-light);
+        --dt-color-dark-text: var(--dt-color-dark);
+
+        --dt-switch-knob: var(--dt-surface);
+        --dt-switch-knob-checked: var(--dt-color-primary-contrast);
+    }
+}
+
+/*
+ * Scoped, and without !important: this used to be the only global selector in
+ * the file, so it beat any host-app [x-cloak] rule (e.g. one using
+ * `visibility: hidden` to reserve layout space) regardless of specificity. This
+ * avoids a layout shift the host developer could never trace back to a table.
+ * component's injected <style> (finding C4).
+ */
+.dt-wrapper [x-cloak],
+.dt-wrapper[x-cloak] {
+    display: none;
+}
+
+/* ── Card shell ────────────────────────────────────────────────────────────── */
+.dt-card {
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow);
+    overflow: hidden;
+}
+
+.dt-toolbar,
+.dt-panel,
+.dt-bulkbar,
+.dt-footer {
+    padding: 0.75rem 1rem;
+}
+
+.dt-toolbar {
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-panel {
+    border-bottom: 1px solid var(--dt-border);
+    background: var(--dt-bg-muted);
+}
+
+.dt-bulkbar {
+    border-bottom: 1px solid var(--dt-border);
+    background: var(--dt-color-primary-subtle);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.dt-footer {
+    border-top: 1px solid var(--dt-border);
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* ── Icons ─────────────────────────────────────────────────────────────────── */
+/*
+ * .dt-icon is a 1em sizing box; the per-icon <svg> inside fills it. This lets a
+ * pasted SVG of any viewBox scale correctly and inherit the current text colour
+ * (as long as it uses fill="currentColor" / stroke="currentColor").
+ */
+.dt-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.dt-icon > svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: currentColor;
+}
+
+/*
+ * The bundled glyphs (partials/icon-svg.blade.php), used when icon_set is not a
+ * Material Symbols mode. Line art uses stroke, not fill, to carry the drawing;
+ * `.dt-icon > svg { fill: currentColor }` above stays as-is for SVGs a user
+ * pastes in themselves.
+ */
+.dt-icon > .dt-icon__glyph {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dt-icon > .dt-icon__glyph[data-dt-fill] {
+    fill: currentColor;
+    stroke: none;
+}
+
+.dt-icon--lg {
+    width: 1.5em;
+    height: 1.5em;
+}
+
+.dt-icon--xl {
+    width: 2.5em;
+    height: 2.5em;
+}
+
+/*
+ * Material Symbols mode: active when config('datatable.icon_set') === 'material'.
+ * The font is loaded automatically by @dataTableStyles in that mode. The glyph
+ * is a font character, so the .dt-icon box sizes to content and the glyph scales
+ * via font-size; it inherits the current text colour like the SVGs do.
+ */
+.material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+    user-select: none;
+}
+
+.dt-icon:has(> .material-symbols-outlined) {
+    width: auto;
+    height: auto;
+}
+
+.dt-icon > .material-symbols-outlined {
+    font-size: 1.2em;
+}
+
+.dt-icon--lg > .material-symbols-outlined {
+    font-size: 1.6em;
+}
+
+.dt-icon--xl > .material-symbols-outlined {
+    font-size: 2.6em;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+.dt-btn {
+    --_bg: var(--dt-surface);
+    --_fg: var(--dt-text);
+    --_bd: var(--dt-border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    font-size: var(--dt-font-size);
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid var(--_bd);
+    border-radius: var(--dt-radius-sm);
+    background: var(--_bg);
+    color: var(--_fg);
+    transition: filter 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.dt-btn:hover {
+    filter: brightness(0.96);
+}
+
+.dt-btn:focus-visible {
+    outline: 2px solid var(--dt-color-primary);
+    outline-offset: 1px;
+}
+
+/*
+ * Class-independent on purpose. This used to be `.dt-btn.dt-disabled`, so a
+ * custom `->class('my-button')` dropped `.dt-btn` and took `pointer-events: none`
+ * with it: leaving a control the package had marked disabled fully clickable.
+ * (The server-side gate is what actually stops the action; this stops the control
+ * from lying.)
+ */
+.dt-wrapper .dt-disabled,
+.dt-wrapper [aria-disabled='true'],
+.dt-btn:disabled,
+.dt-btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.dt-btn--sm {
+    padding: 0.25rem 0.55rem;
+    font-size: var(--dt-font-size-sm);
+}
+
+.dt-btn--icon {
+    padding: 0.3rem;
+    line-height: 1;
+}
+
+.dt-btn--icon.dt-btn--sm {
+    padding: 0.25rem;
+}
+
+.dt-btn--primary {
+    --_bg: var(--dt-color-primary);
+    --_fg: var(--dt-color-primary-contrast);
+    --_bd: var(--dt-color-primary);
+}
+
+.dt-btn--secondary {
+    --_bg: var(--dt-color-secondary);
+    --_fg: var(--dt-color-secondary-contrast);
+    --_bd: var(--dt-color-secondary);
+}
+
+.dt-btn--success {
+    --_bg: var(--dt-color-success);
+    --_fg: var(--dt-color-success-contrast);
+    --_bd: var(--dt-color-success);
+}
+
+.dt-btn--danger {
+    --_bg: var(--dt-color-danger);
+    --_fg: var(--dt-color-danger-contrast);
+    --_bd: var(--dt-color-danger);
+}
+
+.dt-btn--warning {
+    --_bg: var(--dt-color-warning);
+    --_fg: var(--dt-color-warning-contrast);
+    --_bd: var(--dt-color-warning);
+}
+
+.dt-btn--info {
+    --_bg: var(--dt-color-info);
+    --_fg: var(--dt-color-info-contrast);
+    --_bd: var(--dt-color-info);
+}
+
+/* Outline / ghost / link */
+.dt-btn--outline {
+    --_bg: transparent;
+    --_fg: var(--dt-text);
+    --_bd: var(--dt-border-strong);
+}
+
+.dt-btn--outline:hover {
+    background: var(--dt-bg-muted);
+    filter: none;
+}
+
+/* Outline colour variants: transparent fill, coloured text/border, fills on hover */
+.dt-btn--outline-primary,
+.dt-btn--outline-secondary,
+.dt-btn--outline-success,
+.dt-btn--outline-danger,
+.dt-btn--outline-warning,
+.dt-btn--outline-info {
+    background: transparent;
+}
+
+.dt-btn--outline-primary {
+    --_fg: var(--dt-color-primary);
+    --_bd: var(--dt-color-primary);
+    color: var(--dt-color-primary);
+}
+.dt-btn--outline-secondary {
+    --_fg: var(--dt-color-secondary);
+    --_bd: var(--dt-color-secondary);
+    color: var(--dt-color-secondary);
+}
+.dt-btn--outline-success {
+    --_fg: var(--dt-color-success);
+    --_bd: var(--dt-color-success);
+    color: var(--dt-color-success);
+}
+.dt-btn--outline-danger {
+    --_fg: var(--dt-color-danger);
+    --_bd: var(--dt-color-danger);
+    color: var(--dt-color-danger);
+}
+.dt-btn--outline-warning {
+    --_fg: var(--dt-color-warning);
+    --_bd: var(--dt-color-warning);
+    color: var(--dt-color-warning);
+}
+.dt-btn--outline-info {
+    --_fg: var(--dt-color-info);
+    --_bd: var(--dt-color-info);
+    color: var(--dt-color-info);
+}
+
+.dt-btn--outline-primary:hover {
+    background: var(--dt-color-primary);
+    color: var(--dt-color-primary-contrast);
+    filter: none;
+}
+.dt-btn--outline-secondary:hover {
+    background: var(--dt-color-secondary);
+    color: var(--dt-color-secondary-contrast);
+    filter: none;
+}
+.dt-btn--outline-success:hover {
+    background: var(--dt-color-success);
+    color: var(--dt-color-success-contrast);
+    filter: none;
+}
+.dt-btn--outline-danger:hover {
+    background: var(--dt-color-danger);
+    color: var(--dt-color-danger-contrast);
+    filter: none;
+}
+.dt-btn--outline-warning:hover {
+    background: var(--dt-color-warning);
+    color: var(--dt-color-warning-contrast);
+    filter: none;
+}
+.dt-btn--outline-info:hover {
+    background: var(--dt-color-info);
+    color: var(--dt-color-info-contrast);
+    filter: none;
+}
+
+.dt-btn--ghost {
+    --_bg: transparent;
+    --_fg: var(--dt-text-muted);
+    --_bd: transparent;
+}
+
+.dt-btn--ghost:hover {
+    background: var(--dt-bg-muted);
+    color: var(--dt-text);
+    filter: none;
+}
+
+.dt-btn--link {
+    --_bg: transparent;
+    --_fg: var(--dt-color-primary);
+    --_bd: transparent;
+    padding-inline: 0.25rem;
+}
+
+.dt-btn--link:hover {
+    text-decoration: underline;
+    filter: none;
+}
+
+/* Active toggle (e.g. filter button on) */
+.dt-btn--active {
+    --_bg: var(--dt-color-primary);
+    --_fg: var(--dt-color-primary-contrast);
+    --_bd: var(--dt-color-primary);
+}
+
+/* Tiny relative anchor for a count bubble */
+.dt-btn--badged {
+    position: relative;
+}
+
+.dt-btn__count {
+    position: absolute;
+    top: -6px;
+    inset-inline-end: -6px;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    font-size: 0.62rem;
+    line-height: 1.1rem;
+    text-align: center;
+    border-radius: var(--dt-radius-pill);
+    background: var(--dt-color-danger);
+    color: var(--dt-color-danger-contrast);
+}
+
+/* ── Form controls ─────────────────────────────────────────────────────────── */
+.dt-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: var(--dt-font-size-sm);
+    font-weight: 600;
+    color: var(--dt-text);
+}
+
+.dt-input,
+.dt-select {
+    display: block;
+    width: 100%;
+    padding: 0.3rem 0.55rem;
+    font-size: var(--dt-font-size-sm);
+    line-height: 1.4;
+    color: var(--dt-text);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border-strong);
+    border-radius: var(--dt-radius-sm);
+    appearance: none;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.dt-input:focus,
+.dt-select:focus {
+    outline: none;
+    border-color: var(--dt-color-primary);
+    box-shadow: 0 0 0 3px var(--dt-ring);
+}
+
+/*
+ * Chevron drawn with two gradients rather than a data URI, because the URI had
+ * #6b7280 baked into it: it ignored --dt-text-muted entirely and dropped to
+ * 3.03:1 on the dark surface: a dark grey triangle on dark slate (finding C7).
+ * This tracks the token, and re-themes for free.
+ */
+.dt-select:not([multiple]) {
+    --dt-select-arrow: var(--dt-text-muted);
+    padding-inline-end: 1.8rem;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--dt-select-arrow) 50%),
+        linear-gradient(135deg, var(--dt-select-arrow) 50%, transparent 50%);
+    background-position:
+        right 0.95rem top 55%,
+        right 0.6rem top 55%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+[dir="rtl"] .dt-wrapper .dt-select:not([multiple]),
+.dt-wrapper[dir="rtl"] .dt-select:not([multiple]) {
+    background-position:
+        left 0.6rem top 55%,
+        left 0.95rem top 55%;
+}
+
+.dt-select[multiple] {
+    height: auto;
+    padding: 0.25rem;
+}
+
+.dt-select[multiple] option {
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--dt-radius-sm);
+}
+
+/* Input group (search field with leading icon + trailing clear) */
+.dt-input-group {
+    display: flex;
+    align-items: stretch;
+    min-width: 220px;
+    max-width: 320px;
+}
+
+.dt-input-group__addon {
+    display: flex;
+    align-items: center;
+    padding: 0 0.55rem;
+    color: var(--dt-text-muted);
+    background: var(--dt-bg-muted);
+    border: 1px solid var(--dt-border-strong);
+    border-inline-end: 0;
+    border-start-start-radius: var(--dt-radius-sm);
+    border-end-start-radius: var(--dt-radius-sm);
+}
+
+.dt-input-group .dt-input {
+    border-radius: 0;
+    border-inline-end: 0;
+}
+
+.dt-input-group .dt-input:last-child {
+    border-start-end-radius: var(--dt-radius-sm);
+    border-end-end-radius: var(--dt-radius-sm);
+    border-inline-end: 1px solid var(--dt-border-strong);
+}
+
+.dt-input-group__addon + .dt-input {
+    border-inline-start: 0;
+}
+
+.dt-input-group .dt-btn {
+    border-start-end-radius: var(--dt-radius-sm);
+    border-end-end-radius: var(--dt-radius-sm);
+}
+
+/* Checkbox / radio */
+.dt-check,
+.dt-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    font-size: var(--dt-font-size-sm);
+    cursor: pointer;
+}
+
+.dt-check input,
+.dt-radio input,
+.dt-checkbox {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--dt-color-primary);
+    cursor: pointer;
+}
+
+/* Switch (toggle) */
+.dt-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.dt-switch input {
+    appearance: none;
+    position: relative;
+    width: 2.1rem;
+    height: 1.15rem;
+    border-radius: var(--dt-radius-pill);
+    background: var(--dt-border-strong);
+    transition: background 0.15s ease;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.dt-switch input::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    inset-inline-start: 2px;
+    width: calc(1.15rem - 4px);
+    height: calc(1.15rem - 4px);
+    border-radius: 50%;
+    background: var(--dt-switch-knob);
+    transition: transform 0.15s ease;
+}
+
+.dt-switch input:checked {
+    background: var(--dt-color-primary);
+}
+
+.dt-switch input:checked::after {
+    /* White on the dark theme's light checked track measured 1.23:1: the knob
+       was invisible, which is ToggleColumn's entire UI (finding C7). */
+    background: var(--dt-switch-knob-checked);
+    transform: translateX(calc(0.95rem * var(--dt-dir)));
+}
+
+.dt-switch input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dt-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+.dt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2em 0.55em;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: var(--dt-radius-sm);
+    background: var(--dt-color-secondary);
+    color: var(--dt-color-secondary-contrast);
+}
+
+.dt-badge--pill {
+    border-radius: var(--dt-radius-pill);
+}
+
+.dt-badge--primary {
+    background: var(--dt-color-primary);
+    color: var(--dt-color-primary-contrast);
+}
+.dt-badge--secondary {
+    background: var(--dt-color-secondary);
+    color: var(--dt-color-secondary-contrast);
+}
+.dt-badge--success {
+    background: var(--dt-color-success);
+    color: var(--dt-color-success-contrast);
+}
+.dt-badge--danger {
+    background: var(--dt-color-danger);
+    color: var(--dt-color-danger-contrast);
+}
+.dt-badge--warning {
+    background: var(--dt-color-warning);
+    color: var(--dt-color-warning-contrast);
+}
+.dt-badge--info {
+    background: var(--dt-color-info);
+    color: var(--dt-color-info-contrast);
+}
+.dt-badge--light {
+    background: var(--dt-color-light);
+    color: var(--dt-color-light-contrast);
+}
+.dt-badge--dark {
+    background: var(--dt-color-dark);
+    color: var(--dt-color-dark-contrast);
+}
+
+/* Subtle (soft) badge used for active inline-filter chips */
+.dt-badge--soft {
+    background: var(--dt-color-primary-subtle);
+    color: var(--dt-color-primary-text);
+    border: 1px solid var(--dt-color-primary-subtle);
+    font-weight: 500;
+}
+
+a.dt-badge {
+    text-decoration: none;
+}
+
+.dt-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+/* Link / monospace / image helpers */
+.dt-link {
+    color: var(--dt-color-primary);
+    text-decoration: none;
+}
+
+.dt-link:hover {
+    text-decoration: underline;
+}
+
+.dt-mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.dt-img {
+    object-fit: cover;
+}
+
+.dt-img--rounded {
+    border-radius: var(--dt-radius-sm);
+}
+
+.dt-img--circle {
+    border-radius: 50%;
+}
+
+.dt-swatch {
+    display: inline-block;
+    border: 1px solid var(--dt-border-strong);
+}
+
+.dt-swatch--circle {
+    border-radius: 50%;
+}
+
+.dt-swatch--square {
+    border-radius: var(--dt-radius-sm);
+}
+
+/* ── Text colour helpers (semantic) ───────────────────────────────────────── */
+/* These are text *on the surface*, so they use the darker -text steps (A10). */
+.dt-text--primary {
+    color: var(--dt-color-primary-text);
+}
+.dt-text--secondary {
+    color: var(--dt-color-secondary-text);
+}
+.dt-text--success {
+    color: var(--dt-color-success-text);
+}
+.dt-text--danger {
+    color: var(--dt-color-danger-text);
+}
+.dt-text--warning {
+    color: var(--dt-color-warning-text);
+}
+.dt-text--info {
+    color: var(--dt-color-info-text);
+}
+.dt-text--light {
+    color: var(--dt-color-light-text);
+}
+.dt-text--dark {
+    color: var(--dt-color-dark-text);
+}
+
+/* ── Table ─────────────────────────────────────────────────────────────────── */
+/*
+ * `overflow-x: auto` with `overflow-y: visible` computes `overflow-y: auto` too,
+ * so this element becomes the nearest scrolling ancestor on both axes. With no
+ * height it never scrolls vertically, so a sticky <th> inside it has no offset to
+ * stick against and `sticky_header` did precisely nothing (finding C2).
+ */
+.dt-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/*
+ * Sticky mode: give the wrapper a height budget so it is a real vertical
+ * scroller. The trade is explicit: the table body scrolls inside a fixed-height
+ * box rather than the page scrolling under a pinned header. The page-level
+ * variant needs `position: sticky` with no `overflow` ancestor at all, which is
+ * incompatible with the horizontal-scroll wrapper wide tables require.
+ * Tune with config('datatable.table_max_height').
+ */
+.dt-table-responsive:has(> .dt-table--sticky) {
+    max-height: var(--dt-table-height, 70vh);
+    overflow-y: auto;
+}
+
+.dt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    color: var(--dt-text);
+}
+
+.dt-table th,
+.dt-table td {
+    padding: 0.6rem 0.75rem;
+    vertical-align: middle;
+    text-align: start;
+}
+
+.dt-table thead th {
+    background: var(--dt-header-bg);
+    font-weight: 600;
+    color: var(--dt-text);
+    border-bottom: 2px solid var(--dt-border);
+}
+
+.dt-table tbody td {
+    border-top: 1px solid var(--dt-border);
+}
+
+.dt-table--bordered th,
+.dt-table--bordered td {
+    border: 1px solid var(--dt-border);
+}
+
+.dt-table--striped tbody tr:nth-of-type(odd) td {
+    background: var(--dt-bg-muted);
+}
+
+.dt-table--hover tbody tr:hover td {
+    background: var(--dt-row-hover);
+}
+
+.dt-table--compact th,
+.dt-table--compact td {
+    padding: 0.35rem 0.5rem;
+}
+
+.dt-table--sticky thead th {
+    position: sticky;
+    top: var(--dt-sticky-top, 0);
+    z-index: var(--dt-z-sticky);
+    /* Sticky cells are transparent by default, and with border-collapse the
+       border belongs to the table, so it scrolls away *under* the pinned cell
+       and body rows show through the gap. An inset shadow travels with the cell. */
+    background: var(--dt-header-bg);
+    border-bottom: 0;
+    box-shadow: inset 0 -2px 0 var(--dt-border);
+}
+
+/*
+ * A sticky <th> creates a stacking context, which would trap the column-filter
+ * popover it hosts below the loading overlay: the user would be typing into a
+ * panel covered by a scrim. Raise the hosting cell while its popover is open.
+ */
+.dt-table--sticky thead th:has(.dt-popover-host--open) {
+    z-index: var(--dt-z-popover);
+}
+
+.dt-table tfoot td {
+    background: var(--dt-bg-muted);
+    font-weight: 600;
+    border-top: 2px solid var(--dt-border);
+}
+
+.dt-th-content {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.dt-sort-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--dt-text);
+    cursor: pointer;
+}
+
+.dt-sort-btn:hover {
+    color: var(--dt-color-primary);
+}
+
+.dt-sort-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 0.25rem;
+    font-size: 0.6rem;
+    border-radius: var(--dt-radius-pill);
+    background: var(--dt-color-primary);
+    color: var(--dt-color-primary-contrast);
+}
+
+.dt-col-w-min {
+    width: 1%;
+    white-space: nowrap;
+}
+
+/* Replaces the inline style="width:32px" / "width:40px" on the utility columns. */
+.dt-col-w-expand {
+    width: 2rem;
+}
+
+.dt-col-w-select {
+    width: 2.5rem;
+}
+
+/*
+ * The table's accessible name. Visually hidden by default so adding it shifts no
+ * existing layout; drop `dt-sr-only` from the <caption> in your own CSS (or
+ * override this rule) to show it.
+ */
+.dt-caption {
+    caption-side: top;
+    padding: 0.6rem 0.75rem;
+    text-align: start;
+    font-weight: 600;
+    color: var(--dt-text);
+}
+
+.dt-empty {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--dt-text-muted);
+}
+
+.dt-expanded-row > td {
+    border-top: 2px solid var(--dt-color-primary-subtle);
+    background: var(--dt-bg-muted);
+}
+
+/* Inline edit affordance */
+.dt-editable {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: var(--dt-radius-sm);
+    padding: 2px 4px;
+    transition: background 0.15s ease;
+}
+
+.dt-editable:hover {
+    background: var(--dt-color-primary-subtle);
+}
+
+.dt-edit-icon {
+    opacity: 0;
+    margin-inline-start: auto;
+    color: var(--dt-text-muted);
+    transition: opacity 0.15s ease;
+}
+
+/*
+ * The edit affordance is a real <button> now (finding A5), so it must become
+ * visible when it takes focus; otherwise a keyboard user is tabbing to an
+ * invisible control.
+ */
+.dt-editable:hover .dt-edit-icon,
+.dt-editable:focus-within .dt-edit-icon,
+.dt-edit-icon:focus-visible {
+    opacity: 1;
+}
+
+/* ── Dropdown (Alpine driven) ──────────────────────────────────────────────── */
+.dt-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/*
+ * Fixed, not absolute: `.dt-card { overflow: hidden }` and
+ * `.dt-table-responsive { overflow-x: auto }` are both ancestors of a row
+ * action's containing block, and an absolutely-positioned box is clipped by any
+ * such ancestor. Opening the menu on the last row cut it off at the table's
+ * bottom edge, and --dt-z-dropdown could not help because clipping happens
+ * before stacking (finding C3). Placement is computed by window.dtDropdown().
+ */
+.dt-dropdown__menu {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    z-index: var(--dt-z-dropdown);
+    min-width: 200px;
+    padding: 0.35rem;
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow-lg);
+}
+
+/* Retained for backward compatibility: alignment is decided by dtDropdown(). */
+.dt-dropdown__menu--end {
+    inset-inline-start: auto;
+}
+
+.dt-dropdown__title {
+    padding: 0.25rem 0.5rem;
+    font-size: var(--dt-font-size-sm);
+    font-weight: 600;
+    color: var(--dt-text-muted);
+}
+
+.dt-dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    font-size: var(--dt-font-size-sm);
+    color: var(--dt-text);
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+}
+
+.dt-dropdown__item:hover {
+    background: var(--dt-bg-muted);
+}
+
+.dt-dropdown__item[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.dt-dropdown__check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+}
+
+/* ── Popover (per-column inline filter) ────────────────────────────────────── */
+.dt-popover {
+    position: fixed;
+    width: 264px;
+    z-index: var(--dt-z-popover);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: 12px;
+    box-shadow:
+        0 12px 34px rgba(15, 23, 42, 0.16),
+        0 2px 8px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    transform-origin: top var(--dt-origin-x);
+}
+
+/* Alpine enter/leave transition for the popover */
+.dt-pop-transition {
+    transition:
+        opacity 0.14s ease,
+        transform 0.14s ease;
+}
+
+.dt-pop-start {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+}
+
+.dt-pop-end {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.dt-popover__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem;
+    background: linear-gradient(180deg, var(--dt-bg-muted), var(--dt-surface));
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-popover__heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.dt-popover__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 8px;
+    background: var(--dt-color-primary-subtle);
+    color: var(--dt-color-primary);
+    flex: 0 0 auto;
+}
+
+.dt-popover__titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+.dt-popover__title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dt-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dt-popover__subtitle {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dt-text-muted);
+}
+
+.dt-popover__body {
+    padding: 0.7rem;
+}
+
+.dt-popover__footer {
+    display: flex;
+    padding: 0.45rem 0.55rem;
+    border-top: 1px solid var(--dt-border);
+    background: var(--dt-bg-muted);
+}
+
+.dt-popover__footer .dt-btn {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+/* Option rows (radio / multi-select lists inside the popover) */
+.dt-option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin: -0.2rem;
+    padding: 0.2rem;
+}
+
+.dt-option {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.4rem 0.5rem;
+    font-size: var(--dt-font-size-sm);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dt-option:hover {
+    background: var(--dt-bg-muted);
+}
+
+.dt-option input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--dt-color-primary);
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.dt-option:has(input:checked) {
+    background: var(--dt-color-primary-subtle);
+    color: var(--dt-color-primary);
+    font-weight: 500;
+}
+
+/* Slim, themed scrollbars for option lists */
+.dt-scroll-y {
+    overflow-y: auto;
+    max-height: 208px;
+}
+
+.dt-option-list,
+.dt-scroll-y {
+    scrollbar-width: thin;
+    scrollbar-color: var(--dt-border-strong) transparent;
+}
+
+.dt-option-list::-webkit-scrollbar,
+.dt-scroll-y::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dt-option-list::-webkit-scrollbar-thumb,
+.dt-scroll-y::-webkit-scrollbar-thumb {
+    background: var(--dt-border-strong);
+    border-radius: 4px;
+}
+
+.dt-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem;
+    line-height: 1;
+    background: none;
+    border: 0;
+    border-radius: var(--dt-radius-sm);
+    color: var(--dt-text-muted);
+    cursor: pointer;
+}
+
+.dt-filter-btn:hover {
+    background: var(--dt-bg-muted);
+}
+
+.dt-filter-btn--active {
+    color: var(--dt-color-primary);
+    background: var(--dt-color-primary-subtle);
+}
+
+/* ── Modal (Alpine / Livewire driven) ──────────────────────────────────────── */
+.dt-modal {
+    position: fixed;
+    inset: 0;
+    z-index: var(--dt-z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.dt-modal__dialog {
+    width: 100%;
+    max-width: 500px;
+    background: var(--dt-surface);
+    border-radius: var(--dt-radius);
+    box-shadow: var(--dt-shadow-lg);
+    overflow: hidden;
+}
+
+.dt-modal__header,
+.dt-modal__footer {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1rem;
+}
+
+.dt-modal__header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--dt-border);
+}
+
+.dt-modal__footer {
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid var(--dt-border);
+}
+
+.dt-modal__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.dt-modal__body {
+    padding: 1rem;
+}
+
+.dt-modal__close {
+    display: inline-flex;
+    padding: 0.25rem;
+    background: none;
+    border: 0;
+    border-radius: var(--dt-radius-sm);
+    color: var(--dt-text-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.dt-modal__close:hover {
+    background: var(--dt-bg-muted);
+    color: var(--dt-text);
+}
+
+/* ── Alerts (import feedback) ──────────────────────────────────────────────── */
+.dt-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--dt-font-size-sm);
+    border-radius: var(--dt-radius-sm);
+}
+
+.dt-alert--danger {
+    color: var(--dt-color-danger-text);
+    background: var(--dt-color-danger-subtle);
+}
+
+.dt-alert--success {
+    color: var(--dt-color-success-text);
+    background: var(--dt-color-success-subtle);
+}
+
+.dt-form-help {
+    margin-top: 0.25rem;
+    font-size: var(--dt-font-size-sm);
+    color: var(--dt-text-muted);
+}
+
+/* ── Pagination ────────────────────────────────────────────────────────────── */
+.dt-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dt-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: var(--dt-font-size-sm);
+    color: var(--dt-color-primary);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-border);
+    border-radius: var(--dt-radius-sm);
+    cursor: pointer;
+}
+
+.dt-page:hover {
+    background: var(--dt-bg-muted);
+}
+
+.dt-page--active {
+    color: var(--dt-color-primary-contrast);
+    background: var(--dt-color-primary);
+    border-color: var(--dt-color-primary);
+    cursor: default;
+}
+
+.dt-page--disabled {
+    color: var(--dt-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/*
+ * The page-window ellipsis used .dt-page--disabled, whose 0.6 opacity puts it at
+ * ~2.3:1. Disabled controls are exempt from 1.4.3; a structural indicator is not
+ * (finding A31).
+ */
+.dt-page--gap {
+    color: var(--dt-text-muted);
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ── Progress ──────────────────────────────────────────────────────────────── */
+.dt-progress {
+    flex: 1 1 auto;
+    height: 8px;
+    min-width: 60px;
+    background: var(--dt-border);
+    border-radius: var(--dt-radius-pill);
+    overflow: hidden;
+}
+
+.dt-progress__bar {
+    height: 100%;
+    background: var(--dt-color-primary);
+    transition: width 0.3s ease;
+}
+
+.dt-progress__bar--primary {
+    background: var(--dt-color-primary);
+}
+.dt-progress__bar--secondary {
+    background: var(--dt-color-secondary);
+}
+.dt-progress__bar--success {
+    background: var(--dt-color-success);
+}
+.dt-progress__bar--danger {
+    background: var(--dt-color-danger);
+}
+.dt-progress__bar--warning {
+    background: var(--dt-color-warning);
+}
+.dt-progress__bar--info {
+    background: var(--dt-color-info);
+}
+
+.dt-progress__bar--striped {
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 1rem 1rem;
+}
+
+.dt-progress__bar--animated {
+    animation: dt-progress-stripes 1s linear infinite;
+}
+
+@keyframes dt-progress-stripes {
+    from {
+        background-position: 1rem 0;
+    }
+    to {
+        background-position: 0 0;
+    }
+}
+
+/* ── Avatar ────────────────────────────────────────────────────────────────── */
+.dt-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    object-fit: cover;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+/* ── Spinner / loading overlay ─────────────────────────────────────────────── */
+.dt-spinner {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: dt-spin 0.7s linear infinite;
+}
+
+.dt-spinner--sm {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-width: 2px;
+}
+
+.dt-spinner--lg {
+    width: 2rem;
+    height: 2rem;
+    border-width: 3px;
+}
+
+@keyframes dt-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dt-loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--dt-z-overlay);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--dt-overlay-bg);
+    backdrop-filter: blur(2px);
+    color: var(--dt-color-primary);
+}
+
+/* ── Layout utilities (namespaced) ─────────────────────────────────────────── */
+.dt-relative {
+    position: relative;
+}
+.dt-flex {
+    display: flex;
+}
+.dt-inline-flex {
+    display: inline-flex;
+}
+.dt-flex-col {
+    flex-direction: column;
+}
+.dt-flex-wrap {
+    flex-wrap: wrap;
+}
+.dt-flex-fill {
+    flex: 1 1 auto;
+}
+.dt-items-center {
+    align-items: center;
+}
+.dt-items-end {
+    align-items: flex-end;
+}
+.dt-justify-center {
+    justify-content: center;
+}
+.dt-justify-between {
+    justify-content: space-between;
+}
+.dt-gap-1 {
+    gap: 0.25rem;
+}
+.dt-gap-2 {
+    gap: 0.5rem;
+}
+.dt-ms-auto {
+    margin-inline-start: auto;
+}
+.dt-mt-2 {
+    margin-top: 0.5rem;
+}
+.dt-mb-0 {
+    margin-bottom: 0;
+}
+.dt-w-auto {
+    width: auto;
+}
+.dt-text-center {
+    text-align: center;
+}
+.dt-text-start {
+    text-align: start;
+}
+.dt-text-end {
+    text-align: end;
+}
+.dt-text-muted {
+    color: var(--dt-text-muted);
+}
+.dt-fw-600 {
+    font-weight: 600;
+}
+.dt-small {
+    font-size: var(--dt-font-size-sm);
+}
+.dt-nowrap {
+    white-space: nowrap;
+}
+.dt-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 12rem;
+}
+.dt-hidden {
+    display: none !important;
+}
+.dt-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/*
+ * ── Breakpoints ─────────────────────────────────────────────────────────────
+ * Media queries cannot read custom properties, so the scale is duplicated by
+ * necessity: this comment is the single source of truth:
+ *   sm 30rem | md 48rem | lg 62rem | xl 75rem
+ */
+
+/*
+ * Row-action labels: icon-only on small screens, icon + label from lg up.
+ *
+ * The base rule used to be authored *after* its own media query at the same
+ * specificity, and a media query adds none, so `display: none` won at every
+ * width and no row action ever showed its label, on any screen (finding C1).
+ * Mobile-first order fixes that.
+ */
+/*
+ * The accessible name must never depend on `display`, because display-hidden
+ * text is not in the accessibility tree at all, which is how icon-only row
+ * actions ended up with no visible *and* no accessible name (finding A19). So
+ * the label is hidden *visually* below the breakpoint and stays readable to
+ * assistive technology at every width. Visually identical to what the class was
+ * always meant to do.
+ *
+ * .dt-lg-inline is the historical name and stays a live alias, so host CSS that
+ * targets it keeps matching the same element.
+ */
+.dt-lg-inline,
+.dt-action-label {
+    display: inline;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (min-width: 62rem) {
+    .dt-lg-inline,
+    .dt-action-label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+    }
+}
+
+/*
+ * ── Focus visibility ────────────────────────────────────────────────────────
+ * Only .dt-btn and the inputs had focus styling; ten other control types relied
+ * on the UA ring, which is routinely low-contrast on a borderless, transparent
+ * control. Worse, `.dt-input:focus { outline: none }` replaced the ring with a
+ * box-shadow, and box-shadow is not rendered under forced-colors, so every
+ * input and select had *no* focus indicator for Windows High Contrast users
+ * (findings A6, WCAG 2.4.7 / 1.4.11).
+ */
+.dt-wrapper :is(
+    .dt-btn,
+    .dt-sort-btn,
+    .dt-filter-btn,
+    .dt-page,
+    .dt-dropdown__item,
+    .dt-modal__close,
+    .dt-option,
+    .dt-edit-icon,
+    .dt-check input,
+    .dt-radio input,
+    .dt-option input,
+    .dt-checkbox,
+    .dt-switch input,
+    .dt-input,
+    .dt-select
+):focus-visible {
+    outline: var(--dt-focus-width) solid var(--dt-focus-color);
+    outline-offset: 2px;
+    border-radius: var(--dt-radius-sm);
+}
+
+/* Keep the soft ring as decoration: never as the only indicator. */
+.dt-input:focus-visible,
+.dt-select:focus-visible {
+    border-color: var(--dt-color-primary);
+    box-shadow: 0 0 0 3px var(--dt-ring);
+}
+
+@media (forced-colors: active) {
+    .dt-wrapper :is(.dt-btn, .dt-input, .dt-select, .dt-page, .dt-sort-btn, .dt-filter-btn):focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    .dt-wrapper :is(.dt-btn, .dt-page, .dt-input, .dt-select) {
+        border: 1px solid ButtonBorder;
+    }
+
+    /* Badges and progress bars are colour-only, so they vanish in HC mode. */
+    .dt-wrapper .dt-badge {
+        border: 1px solid CanvasText;
+    }
+
+    .dt-wrapper .dt-progress__bar {
+        background: Highlight;
+        forced-color-adjust: none;
+    }
+}
+
+/*
+ * ── Hit targets ─────────────────────────────────────────────────────────────
+ * WCAG 2.2 SC 2.5.8 wants 24×24 CSS px. The row-select checkbox was 16×16: the
+ * primary control for bulk destructive actions, at the size of a full stop
+ * (finding A7). Grow the *target* with a pseudo-element rather than the ink, so
+ * nothing about the visual design changes.
+ */
+.dt-wrapper :is(.dt-filter-btn, .dt-modal__close, .dt-sort-btn) {
+    position: relative;
+}
+
+.dt-wrapper :is(.dt-filter-btn, .dt-modal__close, .dt-sort-btn)::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    min-width: 24px;
+    min-height: 24px;
+    width: 100%;
+    height: 100%;
+}
+
+/* ::before on a replaced <input> is unreliable, so grow the box itself. */
+.dt-wrapper :is(.dt-checkbox, .dt-check input, .dt-radio input, .dt-option input) {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0.25rem;
+}
+
+.dt-wrapper .dt-switch input {
+    min-height: 1.5rem;
+}
+
+@media (pointer: coarse) {
+    .dt-wrapper :is(.dt-filter-btn, .dt-modal__close)::before {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .dt-wrapper .dt-btn--sm {
+        padding: 0.55rem 0.75rem;
+    }
+
+    .dt-wrapper .dt-page {
+        min-width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+/*
+ * ── Reduced motion ──────────────────────────────────────────────────────────
+ * Two of the shipped animations are infinite: the request spinner, and one
+ * striped progress bar *per row*. A hundred rows of scrolling stripes that never
+ * stop is exactly what WCAG 2.2.2 / 2.3.3 are about (finding A9). !important is
+ * the documented idiom here.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .dt-wrapper *,
+    .dt-wrapper *::before,
+    .dt-wrapper *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Keep the spinner meaningful: pulse instead of rotate. */
+    .dt-wrapper .dt-spinner {
+        animation: dt-pulse 1.4s ease-in-out infinite !important;
+        animation-iteration-count: infinite !important;
+        border-right-color: currentColor;
+    }
+
+    .dt-wrapper .dt-progress__bar--striped,
+    .dt-wrapper .dt-progress__bar--animated {
+        background-image: none;
+        animation: none !important;
+    }
+}
+
+@keyframes dt-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/*
+ * ── Modal scroll lock ───────────────────────────────────────────────────────
+ * Set on <html> by window.dtModal(), so it cannot be scoped under .dt-wrapper.
+ * The dt- prefix keeps it from colliding with anything in the host app.
+ */
+.dt-modal-open {
+    overflow: hidden;
+}
+
+/*
+ * ── Small screens: stack each row as a card ─────────────────────────────────
+ * Every cell has carried `data-label="…"` since the beginning: the attribute
+ * has exactly one purpose in table CSS, and there was no `[data-label]` rule
+ * anywhere, so the package paid the bytes on every cell of every render and got
+ * nothing (finding C14). This is the layout that markup was written for.
+ */
+@media (max-width: 47.99rem) {
+    .dt-table-responsive {
+        overflow-x: visible;
+    }
+
+    .dt-table,
+    .dt-table tbody,
+    .dt-table tbody tr,
+    .dt-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .dt-table thead {
+        display: none;
+    }
+
+    .dt-table tbody tr {
+        margin-block-end: 0.75rem;
+        border: 1px solid var(--dt-border);
+        border-radius: var(--dt-radius);
+        background: var(--dt-surface);
+        overflow: hidden;
+    }
+
+    .dt-table--bordered tbody td {
+        border: 0;
+    }
+
+    .dt-table tbody td {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        border-block-start: 1px solid var(--dt-border);
+        padding: 0.5rem 0.75rem;
+        text-align: start;
+    }
+
+    .dt-table tbody tr td:first-child {
+        border-block-start: 0;
+    }
+
+    .dt-table tbody td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 40%;
+        min-width: 0;
+        font-size: var(--dt-font-size-sm);
+        font-weight: 600;
+        color: var(--dt-text-muted);
+        overflow-wrap: anywhere;
+    }
+
+    .dt-table tbody td:not([data-label]) {
+        justify-content: flex-start;
+    }
+
+    .dt-table tfoot {
+        display: block;
+    }
+
+    .dt-table tfoot td:empty {
+        display: none;
+    }
+
+    .dt-input-group {
+        min-width: 0;
+        max-width: none;
+        flex: 1 1 100%;
+    }
+
+    .dt-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dt-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-popover {
+        width: min(264px, calc(100vw - 16px));
+    }
+
+    .dt-modal__dialog {
+        max-width: none;
+    }
+}
+
+/*
+ * ── Print ───────────────────────────────────────────────────────────────────
+ * "Save as PDF" of a data table is a routine back-office action, and it used to
+ * print the search box, the dropdown triggers, a button in every row, and: the
+ * real problem: `overflow-x: auto` clipping every column past the page width
+ * with no way to see them (finding C13).
+ */
+@media print {
+    .dt-wrapper {
+        --dt-surface: #fff;
+        --dt-bg-muted: #fff;
+        --dt-header-bg: #fff;
+        --dt-text: #000;
+        --dt-text-muted: #333;
+        --dt-border: #999;
+        --dt-border-strong: #666;
+        --dt-shadow: none;
+        --dt-shadow-lg: none;
+        font-size: 10pt;
+    }
+
+    /* Chrome the reader cannot act on once it is on paper. */
+    .dt-toolbar,
+    .dt-panel,
+    .dt-bulkbar,
+    .dt-footer .dt-select,
+    .dt-pagination,
+    .dt-loading-overlay,
+    .dt-modal,
+    .dt-dropdown,
+    .dt-popover,
+    .dt-edit-icon,
+    .dt-filter-btn,
+    .dt-table thead th:has(.dt-checkbox),
+    .dt-table tbody td:has(.dt-checkbox) {
+        display: none !important;
+    }
+
+    .dt-card {
+        border: 0;
+        box-shadow: none;
+    }
+
+    /* The whole point: show every column, repeat the header, never split a row. */
+    .dt-table-responsive,
+    .dt-table-responsive:has(> .dt-table--sticky) {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .dt-table {
+        width: 100%;
+        table-layout: fixed;
+        word-break: break-word;
+    }
+
+    .dt-table thead {
+        display: table-header-group;
+    }
+
+    .dt-table tfoot {
+        display: table-footer-group;
+    }
+
+    .dt-table tr,
+    .dt-expanded-row {
+        break-inside: avoid;
+    }
+
+    .dt-table--sticky thead th {
+        position: static;
+        box-shadow: none;
+        border-bottom: 2px solid var(--dt-border);
+    }
+
+    /* Status badges must survive the browser stripping backgrounds. */
+    .dt-badge {
+        background: transparent !important;
+        color: #000 !important;
+        border: 1px solid #666;
+        print-color-adjust: exact;
+    }
+
+    .dt-progress {
+        border: 1px solid #666;
+    }
+
+    .dt-progress__bar {
+        background: #666 !important;
+        print-color-adjust: exact;
+    }
+
+    /* The caption is the table's name: worth having on the printout. */
+    .dt-caption.dt-sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+    }
+}
