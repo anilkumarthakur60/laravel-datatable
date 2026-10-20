@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datatable": {
+      "command": "php",
+      "args": ["artisan", "datatable:mcp"]
+    }
+  }
+}
