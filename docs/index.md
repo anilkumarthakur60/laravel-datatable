@@ -1,0 +1,67 @@
+---
+layout: home
+
+hero:
+  name: "Anil DataTable"
+  text: "Advanced Livewire DataTable for Laravel"
+  tagline: "Server-side pagination, multi-sort, filtering, inline editing, exports, and more: all in a fluent PHP API."
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /guide/
+    - theme: alt
+      text: Quick Start
+      link: /guide/quick-start
+    - theme: alt
+      text: GitHub
+      link: https://github.com/anilkumarthakur60/datatable
+
+features:
+  - icon: ⚡
+    title: Livewire 4 Native
+    details: Built for Livewire 4. No JavaScript framework needed. All interactions are reactive server-side PHP.
+
+  - icon: 🔍
+    title: Global & Column Search
+    details: Full-text global search across searchable columns, plus per-column inline search inputs in the table header.
+
+  - icon: ↕️
+    title: Multi-Column Sort
+    details: Click to sort by one column. Shift+click to add more columns to the sort stack, each with directional indicators.
+
+  - icon: 🎯
+    title: 11 Filter Types
+    details: Text, Select, Boolean, Date Range, Multi-Select, Number Range, Relationship, Trashed, Null, Scope, and fully custom via queryUsing().
+
+  - icon: 📋
+    title: 15 Column Types
+    details: Text, Badge, Boolean, Date, Image, Link, Currency, Number, Color, Progress, Tags, Avatar, Icon, View, and more.
+
+  - icon: ✏️
+    title: Inline Editing
+    details: Mark any column as editable. Click-to-edit reveals an input inline with Enter to save and Escape to cancel.
+
+  - icon: ➡️
+    title: Expandable Rows
+    details: Expand any row to show a custom detail panel. Override getExpandedContent() to return any HTML.
+
+  - icon: 📊
+    title: Aggregates & Totals
+    details: Add SUM, AVG, COUNT, MIN, or MAX footers to any column with a single fluent method call.
+
+  - icon: 💾
+    title: CSV Export & Import
+    details: Stream-based CSV export with chunking for large datasets. File upload–based CSV import with a mapImportRow() hook.
+
+  - icon: 🚀
+    title: Query Caching
+    details: Enable result caching with a single flag. Configurable TTL and cache store. Invalidate programmatically.
+
+  - icon: 🎭
+    title: Action Groups
+    details: Group multiple row actions into a Bootstrap dropdown to keep the actions column clean.
+
+  - icon: 🌍
+    title: Fully Localizable
+    details: Every UI string is translatable via lang/en/datatable.php. Publish and override any key.
+---
