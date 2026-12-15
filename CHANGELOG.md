@@ -6,7 +6,9 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
-First release-candidate pass over the whole package. It closes several vulnerabilities,
+## [1.0.0] - 2026-12-15
+
+First stable release. It closes several vulnerabilities,
 fixes two column types that could not be loaded at all, and adds the documentation and test
 coverage the package was missing.
 
@@ -147,9 +149,12 @@ coverage the package was missing.
   `wire:click="resetPage"` throw.
 - The stylesheet is emitted with Livewire's `@assets` instead of `@once`, which had shipped
   ~39 KB of CSS in every AJAX response.
+- Icons default to bundled inline SVG (`icon_set` = `'none'`); `'material'` (self-hosted font) and
+  `'material-cdn'` are opt-in, so a fresh install makes no third-party request.
 - The `export_excel` and `export_pdf` translation keys were removed; they promised features
   that did not exist. Register a custom `Exporter` instead.
 - `ProgressColumn::getMax()` became `getMaxValue()`. The class could never be instantiated
   before this release, so no working code can depend on the old name.
 
-[Unreleased]: https://github.com/anilkumarthakur60/datatable/commits/main
+[1.0.0]: https://github.com/anilkumarthakur60/datatable/releases/tag/v1.0.0
+[Unreleased]: https://github.com/anilkumarthakur60/datatable/compare/v1.0.0...HEAD
