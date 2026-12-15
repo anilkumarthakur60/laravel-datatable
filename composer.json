@@ -1,6 +1,6 @@
 {
     "name": "anil/datatable",
-    "description": "Advanced Livewire DataTable package for Laravel \u2014 server-side pagination, sorting, filtering, per-column search, authorized row/bulk actions, inline editing, expandable rows, aggregates, CSV export and import.",
+    "description": "Advanced Livewire DataTable package for Laravel: server-side pagination, sorting, filtering, per-column search, authorized row/bulk actions, inline editing, expandable rows, aggregates, CSV export and import.",
     "type": "library",
     "license": "MIT",
     "keywords": [
