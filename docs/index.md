@@ -26,7 +26,7 @@ features:
 
   - icon: 🔍
     title: Global & Column Search
-    details: Full-text global search across searchable columns, plus per-column inline search inputs in the table header.
+    details: Global search (a `LIKE` match) across searchable columns, plus per-column inline search inputs in the table header.
 
   - icon: ↕️
     title: Multi-Column Sort
@@ -54,7 +54,7 @@ features:
 
   - icon: 💾
     title: CSV Export & Import
-    details: Stream-based CSV export with chunking for large datasets. File upload–based CSV import with a mapImportRow() hook.
+    details: CSV export read in chunks and capped by `max_export_rows` (Livewire buffers the download). File upload–based CSV import with a mapImportRow() hook.
 
   - icon: 🚀
     title: Query Caching

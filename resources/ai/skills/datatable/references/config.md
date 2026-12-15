@@ -6,12 +6,11 @@ Publish: `php artisan vendor:publish --tag=datatable-config`.
 |---|---|---|
 | `per_page_options` | `[10, 25, 50, 100]` | offered page sizes; URL values outside are clamped |
 | `default_per_page` | `10` | |
-| `pagination_type` | `length-aware` | `length-aware \| cursor \| simple` |
 | `date_format` / `datetime_format` | `d M Y` / `d M Y H:i` | DateColumn defaults |
 | `timezone` | `null` | display timezone (null = app) |
 | `currency_symbol` | `null` | overrides CurrencyColumn symbol globally (`Rs` default) |
 | `boolean_true_label` / `boolean_false_label` | `Yes` / `No` | BooleanColumn |
-| `empty_message` / `loading_message` | `null` | null = translation; string overrides |
+| `empty_message` | `null` | null = translation; string overrides |
 | `striped`, `hover`, `bordered`, `compact` | `false`, `true`, `true`, `false` | table modifiers |
 | `sticky_header`, `sticky_header_offset` | `false`, `'0px'` | |
 | `table_max_height` | `null` | scroll container max height |
@@ -38,12 +37,10 @@ Publish: `php artisan vendor:publish --tag=datatable-config`.
 | `cache_enabled`, `cache_ttl`, `cache_store` | `false`, `60`, `null` | |
 | `icon_set` | `none` | `none` (bundled SVG) \| `material` (self-hosted woff2 at `public/vendor/datatable/fonts/material-symbols-subset.woff2`) \| `material-cdn` (Google Fonts; CSP + GDPR caveats) |
 | `material_icons` | `[]` | per-key ligature overrides |
-| `bulk_action_confirm_type` | `modal` | `modal \| native` |
 | `import_enabled` | `false` | |
 | `import_max_size` | `10240` | KB |
 | `max_import_rows`, `max_import_errors` | `5000`, `25` | |
 | `locale` | `null` | null = app locale |
-| `url_persist`, `url_history` | `true`, `false` | |
 
 ## Per-table overrides
 Methods: `getPerPageOptions()`, `defaultPerPage()`, `maxSortColumns()`, `maxSelectableRows()`,

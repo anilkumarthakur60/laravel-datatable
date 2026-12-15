@@ -11,7 +11,7 @@ BooleanColumn::make('is_active')
     ->label('Active'),
 ```
 
-By default renders `bi-check-circle-fill` (green) for truthy and `bi-x-circle-fill` (red) for falsy.
+By default renders the package's built-in check-circle icon (green) for truthy and x-circle icon (red) for falsy.
 
 ## Options
 

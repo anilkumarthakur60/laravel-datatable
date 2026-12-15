@@ -4,7 +4,7 @@ Toggle a detail panel beneath any row to show extra content without leaving the 
 
 ## Setup
 
-`HasExpandableRows` is included by default. Override `getExpandedContent()` to return an HTML string for the panel:
+`HasExpandableRows` is included by default. Override `getExpandedContent()` to return the HTML for the panel. Prefer a Blade view, which escapes every `{{ }}` value for you:
 
 ```php
 public function getExpandedContent(\Illuminate\Database\Eloquent\Model $row): string
@@ -52,26 +52,32 @@ public function query(): Builder
 
 ## Expanded panel view
 
-`getExpandedContent()` renders inside a full-width `<tr>` with `colspan` equal to your column count. Any valid HTML or Blade-rendered string works:
+`getExpandedContent()` renders inside a full-width `<tr>` with `colspan` equal to your column count.
+
+::: danger The returned string is output as raw HTML
+The panel is printed **without escaping**. Whatever you return is trusted markup, so interpolating a value a user can
+write (a name, a note, a product title) into an HTML string is **stored XSS**. Build the panel with a Blade view and
+`{{ }}`, or escape every value with `e()`.
+:::
 
 ```php
 public function getExpandedContent(Model $row): string
 {
-    return <<<HTML
-    <div class="p-3">
-        <h6 class="mb-2">Line items for order #{$row->id}</h6>
-        <ul>
-            {$this->renderItems($row->items)}
-        </ul>
-    </div>
-    HTML;
+    // resources/views/orders/detail.blade.php escapes everything with {{ }}
+    return view('orders.detail', ['order' => $row])->render();
 }
+```
 
-private function renderItems($items): string
+If you must build the string by hand, escape each value:
+
+```php
+public function getExpandedContent(Model $row): string
 {
-    return $items->map(fn ($item) =>
-        "<li>{$item->product->name} × {$item->quantity}: \${$item->subtotal}</li>"
-    )->join('');
+    $items = $row->items
+        ->map(fn ($item) => '<li>' . e($item->product->name) . ' × ' . (int) $item->quantity . ': ' . e($item->subtotal) . '</li>')
+        ->join('');
+
+    return '<div class="dt-p-3"><h6>Line items for order #' . (int) $row->getKey() . '</h6><ul>' . $items . '</ul></div>';
 }
 ```
 

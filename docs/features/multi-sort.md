@@ -13,7 +13,7 @@ Sort by multiple columns simultaneously by holding <kbd>Shift</kbd> and clicking
 
 Each column in the multi-sort stack shows:
 
-- A sort direction icon (`bi-sort-up` / `bi-sort-down`)
+- A sort direction icon (up for ascending, down for descending)
 - A **numbered badge** (1, 2, 3…) showing the sort priority
 
 Example: if you sort by `department.name` then Shift+Click `name`, the header shows:

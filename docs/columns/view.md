@@ -26,10 +26,10 @@ Your Blade partial receives these variables automatically:
 
 ```blade
 {{-- resources/views/partials/datatable/custom-cell.blade.php --}}
-<div class="d-flex align-items-center gap-2">
-    <span class="badge bg-{{ $row->priority_color }}">{{ $row->priority }}</span>
+<div class="dt-flex dt-items-center dt-gap-2">
+    <span class="dt-badge dt-badge--{{ $row->priority_color }}">{{ $row->priority }}</span>
     @if($row->is_overdue)
-        <i class="bi bi-exclamation-triangle-fill text-danger" title="Overdue"></i>
+        @include('datatable::partials.icon', ['name' => 'exclamation-triangle', 'class' => 'dt-text--danger', 'title' => 'Overdue'])
     @endif
 </div>
 ```

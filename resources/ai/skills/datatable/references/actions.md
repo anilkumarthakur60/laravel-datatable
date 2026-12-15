@@ -10,7 +10,7 @@ back, so it must be **unique per list** (duplicates throw) and `actions()` must 
 |---|---|
 | `label(string)` | default: translation `datatable::datatable.actions.{name}` if present, else headline of the name |
 | `ariaLabel(string)`, `tooltip(string)`, `icon(string)`, `class(string)` | class default `dt-btn dt-btn--sm dt-btn--secondary`; variants `--primary --secondary --outline --danger` |
-| `confirm(?message, ?title, ?confirmButton, ?cancelButton)` | opens the accessible dialog (`bulk_action_confirm_type` = `modal|native` for bulk); action re-authorized on confirm |
+| `confirm(?message, ?title, ?confirmButton, ?cancelButton)` | opens the accessible dialog; action re-authorized on confirm |
 | `visible(Closure(row?): bool)` | **rendering only** |
 | `disabled(Closure(row?): bool)` | true ⇒ not rendered and not dispatchable |
 | `authorize(Closure(row?): bool)` | predicate checked at render and dispatch |

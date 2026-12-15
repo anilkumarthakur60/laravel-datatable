@@ -248,7 +248,7 @@ TextColumn::make('title')
     ->copyable()                   // copy-to-clipboard button
     ->exportable(false)            // exclude from CSV export
     ->toggleable()                 // let users hide it
-    ->hidden()                     // hidden until toggled on
+    ->hidden()                     // removed from the table and the toggle menu
     ->virtual()                    // accessor with no DB column: never sorted/searched
     ->alignRight()
     ->sticky()

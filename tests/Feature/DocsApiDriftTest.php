@@ -225,3 +225,40 @@ it('has a reference page for every column and filter class', function (): void {
 
     expect($missing)->toBe([]);
 });
+
+it('documents exactly the translation keys the package ships', function (): void {
+    $shipped = array_keys(require __DIR__ . '/../../lang/en/datatable.php');
+    $doc = (string) file_get_contents(__DIR__ . '/../../docs/guide/localization.md');
+
+    preg_match_all("/^\s{4}'([\w.]+)'\s*=>/m", $doc, $m);
+
+    expect(array_values(array_diff($shipped, $m[1])))->toBe([], 'shipped keys missing from the localization page')
+        ->and(array_values(array_diff(array_unique($m[1]), $shipped)))->toBe([], 'localization page lists keys the package does not ship');
+});
+
+it('only ships config options something reads', function (): void {
+    $config = array_keys(require __DIR__ . '/../../config/datatable.php');
+    $source = '';
+
+    foreach (['src', 'resources/views'] as $dir) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__ . '/../../' . $dir, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $source .= (string) file_get_contents($file->getPathname());
+        }
+    }
+
+    $unused = array_values(array_filter($config, fn (string $key): bool => ! str_contains($source, "'{$key}'") && ! str_contains($source, "datatable.{$key}")));
+
+    expect($unused)->toBe([], 'config keys nothing reads: remove them or wire them up');
+});
+
+it('does not describe Bootstrap Icons (bi-*) the package never renders', function (): void {
+    $hits = [];
+
+    foreach (docsMarkdownFiles() as $file) {
+        if (! str_ends_with($file, 'changelog.md') && preg_match('/`bi-[\w-]+`|class="bi /', (string) file_get_contents($file)) === 1) {
+            $hits[] = substr($file, (int) strpos($file, '/docs/') + 6);
+        }
+    }
+
+    expect($hits)->toBe([]);
+});

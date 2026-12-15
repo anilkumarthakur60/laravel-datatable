@@ -12,7 +12,7 @@ Every column extends the `Column` base class and shares these fluent methods:
 TextColumn::make('name')           // column/relation name (dot notation ok)
     ->label('Full Name')           // header label (auto-derived from name)
     ->description('The user name') // ℹ️ info icon in header with tooltip
-    ->hidden()                     // hide by default (user can toggle back)
+    ->hidden()                     // never shown: not in the table or the toggle menu (see Column Visibility)
     ->toggleable(false)            // prevent user from toggling visibility
 ```
 

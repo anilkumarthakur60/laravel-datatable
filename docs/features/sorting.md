@@ -31,7 +31,7 @@ public function query(): Builder
 ```
 
 ::: tip
-The user's sort overrides the default. To enforce a secondary sort even after user sorts, use `orderBy` in `query()` and then the user's sort is applied on top.
+The user's sort **replaces** the query's ordering: the package calls `reorder()` before applying it, so an `orderBy()` in `query()` is only the default until the user sorts. Rows with equal values are then ordered by the model's primary key, so paging stays stable. To keep a secondary sort, give the user a [multi-sort](/features/multi-sort) or sort on a combined expression.
 :::
 
 ## URL persistence
@@ -48,9 +48,9 @@ The sort indicator icon changes per column:
 
 | State | Icon |
 |---|---|
-| Unsorted | `bi-arrow-down-up` (muted) |
-| Sorted ascending | `bi-sort-up` |
-| Sorted descending | `bi-sort-down` |
+| Unsorted | `sort` (muted) |
+| Sorted ascending | `sort-up` |
+| Sorted descending | `sort-down` |
 
 ## Programmatic sort
 

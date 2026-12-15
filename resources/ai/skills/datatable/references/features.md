@@ -22,8 +22,8 @@ correlated subquery. The primary key is always appended as a tiebreaker so pagin
 URL: `?sort=`, `?dir=`. Icons `sort|sort-up|sort-down`, numbered badge for multi-sort.
 
 ## Pagination (`HasPagination` + `WithPagination`)
-`per_page_options` (`[10,25,50,100]`), `default_per_page` (10), `pagination_type`
-(`length-aware|simple|cursor`); `?per_page=`, `?page=`; changing per-page resets to page 1; the
+`per_page_options` (`[10,25,50,100]`), `default_per_page` (10); pagination is
+length-aware only (no cursor/simple mode); `?per_page=`, `?page=`; changing per-page resets to page 1; the
 configured default is seeded once (`$perPageSeeded`) so a user's choice survives hydration.
 Override `getPerPageOptions()` / `defaultPerPage()` per table.
 
@@ -83,5 +83,6 @@ columns, auth user, `query()` SQL + bindings, `cacheKeySuffix()`, and a version 
 (inline edit) invalidate automatically; **your handlers must call `invalidateCache()`**.
 
 ## URL state
-`url_persist` binds `q sort dir per_page filters page`; `url_history` pushes history entries.
+State is always bound to the URL (`q sort dir per_page filters page`); there is no config switch for it, and
+changes replace the history entry instead of pushing one.
 A filtered table is a shareable URL; hostile values are dropped.

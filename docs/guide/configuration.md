@@ -21,9 +21,6 @@ return [
     'per_page_options' => [10, 25, 50, 100],
     'default_per_page' => 10,
 
-    // 'length-aware' (default) | 'cursor' | 'simple'
-    'pagination_type' => 'length-aware',
-
     // ── Date / time formatting ────────────────────────────────────────────────
 
     'date_format'     => 'd M Y',
@@ -44,7 +41,6 @@ return [
     // null = use the bundled translation, so a published lang file is honoured.
     // Set a string here only to override the message for every table at once.
     'empty_message'        => null,
-    'loading_message'      => null,
     'striped'              => false,
     'hover'                => true,
     'bordered'             => true,
@@ -155,10 +151,6 @@ return [
     // ['trash' => 'delete_forever', 'pencil' => 'edit_note'].
     'material_icons' => [],
 
-    // ── Bulk actions ──────────────────────────────────────────────────────────
-
-    'bulk_action_confirm_type' => 'modal', // 'modal' | 'native'
-
     // ── Import ────────────────────────────────────────────────────────────────
 
     'import_enabled'  => false,
@@ -179,11 +171,6 @@ return [
     // roughly 3x the file size no matter how the rows are read. Keep this modest
     // and use a queued export for anything larger.
     'max_export_rows' => 5000,
-
-    // ── Livewire URL persistence ──────────────────────────────────────────────
-
-    'url_persist' => true,   // bind state to URL query string
-    'url_history' => false,  // push history entries on state change
 ];
 ```
 
