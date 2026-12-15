@@ -982,6 +982,10 @@ a.dt-badge {
 .dt-text--success {
     color: var(--dt-color-success-text);
 }
+.dt-wrapper[data-dt-quiet] .dt-loading-overlay {
+    display: none !important;
+}
+
 .dt-text--danger {
     color: var(--dt-color-danger-text);
 }

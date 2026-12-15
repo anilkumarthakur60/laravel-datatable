@@ -552,3 +552,11 @@ it('does not show the search-box spinner when the filters panel is opened', func
 
     expect(explode(',', $m[1]))->not->toContain('toggleFilters')->toContain('search');
 });
+
+it('opens the filters panel without flashing the table loading overlay', function (): void {
+    $button = (string) file_get_contents(__DIR__ . '/../../resources/views/partials/toolbar/filters-toggle.blade.php');
+    $css = (string) file_get_contents(__DIR__ . '/../../resources/css/datatable.css');
+
+    expect($button)->toContain('dtQuiet')->toContain('$wire.toggleFilters()')
+        ->and($css)->toContain('.dt-wrapper[data-dt-quiet] .dt-loading-overlay');
+});

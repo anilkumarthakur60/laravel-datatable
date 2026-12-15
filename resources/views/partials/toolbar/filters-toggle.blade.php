@@ -6,7 +6,10 @@
 <button
     type="button"
     class="dt-btn dt-btn--sm dt-btn--icon dt-btn--badged {{ $showFilters ? 'dt-btn--active' : 'dt-btn--outline' }}"
-    wire:click="toggleFilters"
+    {{-- Opening the panel changes no rows, so it must not flash the table overlay. The
+         wrapper is marked "quiet" for the length of this one request (CSS hides the
+         overlay under that mark); the server still owns showFilters. --}}
+    x-on:click="const w = $el.closest('.dt-wrapper'); w.dataset.dtQuiet = '1'; $wire.toggleFilters().finally(() => delete w.dataset.dtQuiet)"
     aria-expanded="{{ $showFilters ? 'true' : 'false' }}"
     @if($showFilters) aria-controls="{{ $dtId }}-filters-panel" @endif
     title="{{ __('datatable::datatable.filter_toggle') }}"
