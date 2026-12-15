@@ -22,7 +22,7 @@ hero:
 features:
   - icon: ⚡
     title: Livewire 4 Native
-    details: Built for Livewire 4. No JavaScript framework needed. All interactions are reactive server-side PHP.
+    details: Built for Livewire 4. No separate JavaScript setup, since Alpine ships with Livewire. State, queries and actions run server-side in PHP.
 
   - icon: 🔍
     title: Global & Column Search

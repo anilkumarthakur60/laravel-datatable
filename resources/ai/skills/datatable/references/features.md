@@ -28,7 +28,7 @@ configured default is seeded once (`$perPageSeeded`) so a user's choice survives
 Override `getPerPageOptions()` / `defaultPerPage()` per table.
 
 ## Column visibility (`HasColumnVisibility`)
-`toggleable()` columns appear in the "Columns" menu; `hidden()` starts hidden; the last visible
+`toggleable()` columns appear in the "Columns" menu; `hidden()` removes the column entirely (not toggleable; to start hidden but toggleable, seed `$hiddenColumns` in `mount()`); the last visible
 column cannot be hidden; hiding never changes matched rows but does drop that column's aggregate
 and cells. Persisted per user + class in the session when `persist_column_visibility`;
 `columnVisibilityKey()` to separate two instances. `toggleColumn()`, `resetColumnVisibility()`,
@@ -44,8 +44,9 @@ override in class), `aggregates()` computed, `formatAggregateValue()`.
 `editable()` → click cell → input → Enter saves (`saveInlineEdit()`), Esc cancels. Save path:
 column must still be declared editable → row via `query()` → `authorizeInlineEdit($row, $column)`
 → must be `$fillable` (else `DataTableException::columnNotFillable`) → `castInlineEditValue()`
-(`''` → null for numeric/date casts) → `update()` → `invalidateCache()`. Validation: throw a
-`ValidationException` from `authorizeInlineEdit()` or validate in a model observer.
+(`''` → null for numeric/date casts) → `update()` → `invalidateCache()`. Validation: there is no validation hook and the cell shows no
+validation errors; enforce rules in a model observer/mutator or DB constraints. Throwing from
+`authorizeInlineEdit()` blocks a write but is a workaround (that hook is for authorization).
 
 ## Expandable rows (`HasExpandableRows`)
 Override `getExpandedContent(Model $row): string` (HTML/rendered view; non-empty enables the

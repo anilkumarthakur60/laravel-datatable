@@ -69,17 +69,24 @@ Because the row is passed in, there is no need to load it again, and loading it 
 
 ## Validation
 
-There is no dedicated validation hook, and the cell does not display validation messages. The value is written
-through the model, so lean on `$fillable`, casts, mutators and database constraints. To reject a value, throw
-before the write from `authorizeInlineEdit()`; nothing is saved when it throws:
+There is no validation hook for inline edits, and the cell does not display validation messages. Put the rules where
+every write path shares them, so inline edits, forms and imports all obey them:
+
+- a model **observer** or `saving` event that throws or normalises,
+- casts and mutators on the model,
+- database constraints (`NOT NULL`, `CHECK`, unique indexes).
+
+`authorizeInlineEdit()` is for **authorization only**. As a stopgap you can reject a value from it, because nothing is
+saved when it throws, but treat that as a workaround: the user sees no message explaining why the edit was refused.
 
 ```php
+// workaround, not the intended use of the hook
 protected function authorizeInlineEdit(Model $row, string $column): void
 {
     Gate::authorize('update', $row);
 
-    if ($column === 'quantity') {
-        validator(['quantity' => $this->editingValue], ['quantity' => 'required|integer|min:0'])->validate();
+    if ($column === 'quantity' && (! is_numeric($this->editingValue) || $this->editingValue < 0)) {
+        abort(422, 'Quantity must be a non-negative number.');
     }
 }
 ```

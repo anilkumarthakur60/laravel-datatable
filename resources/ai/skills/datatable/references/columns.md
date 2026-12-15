@@ -16,7 +16,7 @@ subquery) and aggregates. Every fluent method returns `static`.
 | `editable(bool = true)` | click-to-edit (see features.md): implement `authorizeInlineEdit()` |
 | `copyable(bool = true)` | copy-to-clipboard button |
 | `toggleable(bool = true)` | user may hide via "Columns" menu (default true); `toggleable(false)` pins it |
-| `hidden(bool = true)` | hidden until toggled on |
+| `hidden(bool = true)` | removed from the table AND the toggle menu (never shown); to start hidden but toggleable, set `$hiddenColumns` in `mount()` |
 | `exportable(bool = true)` | included in CSV (`exportable(false)` excludes) |
 | `formatUsing(Closure(mixed $value, mixed $row))` | display transform (also used for export) |
 | `emptyValue(string)` | placeholder for null/empty (default `-`) |
