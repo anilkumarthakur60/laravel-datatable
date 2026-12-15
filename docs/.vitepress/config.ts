@@ -27,7 +27,7 @@ export default defineConfig({
       { text: 'Actions', link: '/actions/', activeMatch: '/actions/' },
       { text: 'Features', link: '/features/sorting', activeMatch: '/features/' },
       {
-        text: 'v1.0.0',
+        text: 'Resources',
         items: [
           { text: 'Changelog', link: '/changelog' },
           { text: 'GitHub', link: 'https://github.com/anilkumarthakur60/datatable' },

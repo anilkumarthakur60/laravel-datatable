@@ -6,9 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-15
-
-First stable release. It closes several vulnerabilities,
+Nothing has been released yet. This is the work planned for the first stable release, 1.0.0.
+It closes several vulnerabilities,
 fixes two column types that could not be loaded at all, and adds the documentation and test
 coverage the package was missing.
 
@@ -156,5 +155,4 @@ coverage the package was missing.
 - `ProgressColumn::getMax()` became `getMaxValue()`. The class could never be instantiated
   before this release, so no working code can depend on the old name.
 
-[1.0.0]: https://github.com/anilkumarthakur60/datatable/releases/tag/v1.0.0
-[Unreleased]: https://github.com/anilkumarthakur60/datatable/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/anilkumarthakur60/datatable/commits/main
