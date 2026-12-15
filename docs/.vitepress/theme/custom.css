@@ -1,0 +1,50 @@
+/* Full-width documentation layout.
+   VitePress caps the page at 1440px and the article at 688px; lift both so
+   content fills the space between the sidebar and the outline. */
+:root {
+  --vp-layout-max-width: 100%;
+}
+
+.VPDoc .container,
+.VPDoc.has-aside .content-container,
+.VPDoc .content-container {
+  max-width: none !important;
+}
+
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .container,
+  .VPDoc .container {
+    margin: 0;
+    padding: 0 32px;
+  }
+
+  .VPDoc .content {
+    padding: 0 32px 0 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPDoc .container {
+    padding: 0 48px;
+  }
+
+  .VPDoc .aside {
+    padding-left: 48px;
+  }
+}
+
+/* Wide tables and code blocks use the available width instead of scrolling. */
+.vp-doc table {
+  display: table;
+  width: 100%;
+}
+
+.vp-doc div[class*='language-'] {
+  max-width: none;
+}
+
+/* Keep the hero and feature grid on the home page at a readable width. */
+.VPHome .VPHero,
+.VPHome .VPFeatures {
+  --vp-layout-max-width: 1280px;
+}
