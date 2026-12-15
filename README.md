@@ -1,4 +1,8 @@
-# Laravel DataTable
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anilkumarthakur60/datatable/main/docs/public/banner.png" alt="DataTable for Laravel" width="100%">
+</p>
+
+# DataTable for Laravel
 
 Server-side data tables for Laravel, built on Livewire. Pagination, sorting, filtering,
 per-column search, authorized row and bulk actions, inline editing, expandable rows,

@@ -7,13 +7,17 @@ export default defineConfig({
   lang: 'en-US',
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/datatable/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#3b82f6' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'DataTable for Laravel' }],
     ['meta', { property: 'og:description', content: 'Advanced Livewire DataTable for Laravel' }],
+    ['meta', { property: 'og:image', content: 'https://anilkumarthakur60.github.io/datatable/banner.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
 
   themeConfig: {
+    logo: '/logo.svg',
     siteTitle: 'DataTable',
 
     nav: [

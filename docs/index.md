@@ -3,7 +3,10 @@ layout: home
 
 hero:
   name: "DataTable for Laravel"
-  text: "Advanced Livewire DataTable for Laravel"
+  text: "Advanced Livewire 4 tables, defined in PHP"
+  image:
+    src: /logo.svg
+    alt: DataTable for Laravel
   tagline: "Server-side pagination, multi-sort, filtering, inline editing, exports, and more: all in a fluent PHP API."
   actions:
     - theme: brand
