@@ -1943,11 +1943,23 @@ a.dt-badge {
     height: 100%;
 }
 
-/* ::before on a replaced <input> is unreliable, so grow the box itself. */
-.dt-wrapper :is(.dt-checkbox, .dt-check input, .dt-radio input, .dt-option input) {
-    min-width: 1.5rem;
+/*
+ * ::before on a replaced <input> is unreliable, and growing the box itself makes
+ * checkboxes look oversized. Keep the ink at its normal size and let the wrapping
+ * <label> carry the 24px target (clicking the label toggles the input). The bare
+ * row-select checkbox has no label, so it gets margin instead: SC 2.5.8 accepts a
+ * smaller target when 24px circles around it do not overlap another target.
+ */
+.dt-wrapper :is(.dt-check, .dt-radio, .dt-option) {
     min-height: 1.5rem;
-    padding: 0.25rem;
+}
+
+.dt-wrapper :is(.dt-check input, .dt-radio input, .dt-option input) {
+    flex: 0 0 auto;
+}
+
+.dt-wrapper .dt-checkbox {
+    margin: 0.25rem;
 }
 
 .dt-wrapper .dt-switch input {
