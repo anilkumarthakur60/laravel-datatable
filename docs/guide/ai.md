@@ -1,7 +1,7 @@
 # AI Assistants & MCP
 
 Let Claude Code, Cursor, GitHub Copilot, Codex and other agents build tables that follow the
-[security model](https://github.com/anilkumarthakur60/datatable#security-model) instead of guessing at it. One command installs everything
+[security model](https://github.com/anilkumarthakur60/laravel-datatable#security-model) instead of guessing at it. One command installs everything
 they need:
 
 ```bash

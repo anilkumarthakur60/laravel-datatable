@@ -15,7 +15,7 @@
         "eloquent",
         "bulk-actions"
     ],
-    "homepage": "https://github.com/anilkumarthakur60/datatable",
+    "homepage": "https://github.com/anilkumarthakur60/laravel-datatable",
     "authors": [
         {
             "name": "Er. Anil Kumar Thakur",
@@ -23,8 +23,8 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/anilkumarthakur60/datatable/issues",
-        "source": "https://github.com/anilkumarthakur60/datatable"
+        "issues": "https://github.com/anilkumarthakur60/laravel-datatable/issues",
+        "source": "https://github.com/anilkumarthakur60/laravel-datatable"
     },
     "require": {
         "php": "^8.3",

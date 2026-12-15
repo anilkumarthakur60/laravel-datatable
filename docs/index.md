@@ -17,7 +17,7 @@ hero:
       link: /guide/quick-start
     - theme: alt
       text: GitHub
-      link: https://github.com/anilkumarthakur60/datatable
+      link: https://github.com/anilkumarthakur60/laravel-datatable
 
 features:
   - icon: ⚡

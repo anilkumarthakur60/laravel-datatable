@@ -1,18 +1,18 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  base: '/datatable/',
+  base: '/laravel-datatable/',
   title: 'DataTable for Laravel',
   description: 'Advanced Livewire DataTable package for Laravel: server-side pagination, multi-sort, filtering, bulk actions, inline editing, exports, and more.',
   lang: 'en-US',
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/datatable/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/laravel-datatable/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#3b82f6' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'DataTable for Laravel' }],
     ['meta', { property: 'og:description', content: 'Advanced Livewire DataTable for Laravel' }],
-    ['meta', { property: 'og:image', content: 'https://anilkumarthakur60.github.io/datatable/banner.png' }],
+    ['meta', { property: 'og:image', content: 'https://anilkumarthakur60.github.io/laravel-datatable/banner.png' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
 
@@ -30,7 +30,7 @@ export default defineConfig({
         text: 'Resources',
         items: [
           { text: 'Changelog', link: '/changelog' },
-          { text: 'GitHub', link: 'https://github.com/anilkumarthakur60/datatable' },
+          { text: 'GitHub', link: 'https://github.com/anilkumarthakur60/laravel-datatable' },
           { text: 'Packagist', link: 'https://packagist.org/packages/anil/datatable' },
         ],
       },
@@ -135,7 +135,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/anilkumarthakur60/datatable' },
+      { icon: 'github', link: 'https://github.com/anilkumarthakur60/laravel-datatable' },
     ],
 
     footer: {
@@ -148,7 +148,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: 'https://github.com/anilkumarthakur60/datatable/edit/main/docs/:path',
+      pattern: 'https://github.com/anilkumarthakur60/laravel-datatable/edit/main/docs/:path',
       text: 'Edit this page on GitHub',
     },
 

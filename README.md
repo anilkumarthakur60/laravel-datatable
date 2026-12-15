@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/anilkumarthakur60/datatable/main/docs/public/banner.png" alt="DataTable for Laravel" width="100%">
+  <img src="https://raw.githubusercontent.com/anilkumarthakur60/laravel-datatable/main/docs/public/banner.png" alt="DataTable for Laravel" width="100%">
 </p>
 
 # DataTable for Laravel
@@ -10,7 +10,7 @@ aggregates, CSV export and import: defined in PHP, rendered with framework-indep
 markup.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/anilkumarthakur60/datatable/main/docs/public/screenshot.png" alt="A DataTable for Laravel table with avatars, badges, progress bars, currency, bulk selection, search, filters and row actions" width="100%">
+  <img src="https://raw.githubusercontent.com/anilkumarthakur60/laravel-datatable/main/docs/public/screenshot.png" alt="A DataTable for Laravel table with avatars, badges, progress bars, currency, bulk selection, search, filters and row actions" width="100%">
 </p>
 
 <p align="center"><sub>Search, sort, filters, column toggle, CSV export, bulk actions and row actions, all from the PHP class below. No build step, no CSS framework.</sub></p>

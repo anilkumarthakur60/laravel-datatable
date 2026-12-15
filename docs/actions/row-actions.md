@@ -66,7 +66,7 @@ public function approveOrder(Order $order): void
 `->visible()` only decides whether a button renders, and `->can()` / `->authorize()` are enforced when the
 button is clicked. A handler is still an ordinary public Livewire method, so it must authorize on its own.
 The model you receive when you type-hint it has already been re-read through `query()`, so it is always
-a row this table is allowed to show. See the [security model](https://github.com/anilkumarthakur60/datatable#security-model).
+a row this table is allowed to show. See the [security model](https://github.com/anilkumarthakur60/laravel-datatable#security-model).
 :::
 
 ## URL / link action

@@ -155,4 +155,4 @@ coverage the package was missing.
 - `ProgressColumn::getMax()` became `getMaxValue()`. The class could never be instantiated
   before this release, so no working code can depend on the old name.
 
-[Unreleased]: https://github.com/anilkumarthakur60/datatable/commits/main
+[Unreleased]: https://github.com/anilkumarthakur60/laravel-datatable/commits/main
