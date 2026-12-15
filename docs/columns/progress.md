@@ -1,6 +1,6 @@
 # ProgressColumn
 
-Renders a Bootstrap progress bar for numeric values.
+Renders a progress bar for numeric values.
 
 ## Basic usage
 
@@ -26,7 +26,7 @@ ProgressColumn::make('tasks_done')
 
 ```php
 ProgressColumn::make('progress')
-    ->color('success'),     // any Bootstrap contextual color
+    ->color('success'),     // success | danger | warning | info | primary | secondary
 ```
 
 ### Auto color (traffic light)

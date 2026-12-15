@@ -15,8 +15,8 @@ Every action extends the `Action` base class:
 
 ```php
 ->label('Delete')                  // button text
-->icon('trash')                    // Bootstrap Icon name (no bi- prefix)
-->class('btn btn-sm btn-danger')   // button CSS class
+->icon('trash')                    // icon name, e.g. eye, pencil, trash
+->class('dt-btn dt-btn--sm dt-btn--danger')   // button CSS class
 
 // Confirm dialog (uses Alpine.js modal)
 ->confirm(
@@ -33,7 +33,7 @@ Every action extends the `Action` base class:
 
 ## Confirm dialog
 
-When a `RowAction` has `->confirm()`, clicking the button opens a **Bootstrap modal powered by Alpine.js** instead of the browser's native `confirm()` dialog.  
+When a `RowAction` has `->confirm()`, clicking the button opens an **accessible modal powered by Alpine.js** instead of the browser's native `confirm()` dialog.  
 This is XSS-safe and styleable.
 
 The confirm title, message, and button labels can all be customised per action.

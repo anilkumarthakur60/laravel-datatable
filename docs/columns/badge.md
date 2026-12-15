@@ -1,6 +1,6 @@
 # BadgeColumn
 
-Renders the cell value as a Bootstrap badge. Maps values to Bootstrap contextual colors.
+Renders the cell value as a badge. Maps values to contextual colors.
 
 ## Basic usage
 
@@ -59,15 +59,15 @@ BadgeColumn::make('score')
     }),
 ```
 
-## Bootstrap color reference
+## Color reference
 
 | Key | Badge class |
 |---|---|
-| `primary` | `bg-primary` |
-| `secondary` | `bg-secondary` |
-| `success` | `bg-success` |
-| `danger` | `bg-danger` |
-| `warning` | `bg-warning text-dark` |
-| `info` | `bg-info text-dark` |
-| `light` | `bg-light text-dark` |
-| `dark` | `bg-dark` |
+| `primary` | `dt-badge--primary` |
+| `secondary` | `dt-badge--secondary` |
+| `success` | `dt-badge--success` |
+| `danger` | `dt-badge--danger` |
+| `warning` | `dt-badge--warning` |
+| `info` | `dt-badge--info` |
+| `light` | `dt-badge--light` |
+| `dark` | `dt-badge--dark` |

@@ -172,6 +172,8 @@ Route::get('/users', UserIndex::class)->name('users.index');
 
 ## What you get
 
+![A table built from the code above](/screenshot.png)
+
 Running this gives you a table with:
 
 - ✅ Global search across name + email

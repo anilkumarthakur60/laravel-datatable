@@ -51,7 +51,7 @@ public function headerActions(): array
 
 ## How it works
 
-1. The user clicks **Import CSV**: a Bootstrap modal appears with a file picker.
+1. The user clicks **Import CSV**: a modal appears with a file picker.
 2. They upload a `.csv` file and optionally tick **Skip header row** (default: on).
 3. On submit Livewire validates the file (`mimes:csv,txt`, configurable max size), then:
    - Opens a DB transaction.

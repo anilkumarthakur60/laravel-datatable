@@ -85,7 +85,7 @@ Apply a CSS class to the whole row based on the row's data:
 | Type | Best for |
 |---|---|
 | [TextColumn](/columns/text) | Plain text, numbers-as-text, any scalar |
-| [BadgeColumn](/columns/badge) | Status badges: maps value to Bootstrap bg-* color |
+| [BadgeColumn](/columns/badge) | Status badges: maps value to a contextual color |
 | [BooleanColumn](/columns/boolean) | True/false: icon or badge |
 | [DateColumn](/columns/date) | Carbon dates: formatted or diffForHumans |
 | [ImageColumn](/columns/image) | File path from Storage disk |
@@ -93,8 +93,8 @@ Apply a CSS class to the whole row based on the row's data:
 | [CurrencyColumn](/columns/currency) | Monetary values with symbol and formatting |
 | [NumberColumn](/columns/number) | Numeric values with separators, prefix, suffix |
 | [ColorColumn](/columns/color) | Hex color swatch + code |
-| [ProgressColumn](/columns/progress) | Bootstrap progress bar (0–100 or custom max) |
+| [ProgressColumn](/columns/progress) | Progress bar (0–100 or custom max) |
 | [TagsColumn](/columns/tags) | Comma-separated or array value as badge chips |
 | [AvatarColumn](/columns/avatar) | Image with generated initials fallback |
-| [IconColumn](/columns/icon) | Map values to Bootstrap Icons with colors |
+| [IconColumn](/columns/icon) | Map values to icons with colors |
 | [ViewColumn](/columns/view) | Fully custom Blade view per cell |

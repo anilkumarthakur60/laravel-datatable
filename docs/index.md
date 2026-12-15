@@ -62,7 +62,7 @@ features:
 
   - icon: 🎭
     title: Action Groups
-    details: Group multiple row actions into a Bootstrap dropdown to keep the actions column clean.
+    details: Group multiple row actions into a dropdown to keep the actions column clean.
 
   - icon: 🌍
     title: Fully Localizable

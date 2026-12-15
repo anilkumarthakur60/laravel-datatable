@@ -1,6 +1,6 @@
 # Action Groups
 
-`ActionGroup` renders multiple row actions inside a **Bootstrap dropdown** in the Actions column. Use it to keep the column compact when you have 3+ actions per row.
+`ActionGroup` renders multiple row actions inside a **dropdown** in the Actions column. Use it to keep the column compact when you have 3+ actions per row.
 
 ## Basic usage
 

@@ -35,11 +35,11 @@ It gives you a server-side table with a clean, fluent PHP API: no JavaScript con
 
 | Dependency | Version |
 |---|---|
-| PHP | `^8.2` |
-| Laravel | `^13.0` |
+| PHP | `^8.3` |
+| Laravel | `^12.0 \|\| ^13.0` |
 | Livewire | `^4.0` |
-| Bootstrap | `^5.x` (CSS + JS via your layout) |
-| Bootstrap Icons | `^1.x` (icon font) |
+
+No CSS framework is required. The package ships its own stylesheet (`dt-*` classes) and bundled inline SVG icons.
 
 ::: tip Alpine.js
 Livewire 4 ships Alpine.js automatically. You do **not** need to include it separately.

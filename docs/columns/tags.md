@@ -1,6 +1,6 @@
 # TagsColumn
 
-Renders a comma-separated string or an array of values as Bootstrap badge chips.
+Renders a comma-separated string or an array of values as badge chips.
 
 ## Basic usage
 

@@ -1,6 +1,6 @@
 # IconColumn
 
-Renders the cell value as a Bootstrap Icon with configurable icon name and color per value.
+Renders the cell value as an icon with configurable icon name and color per value.
 
 ## Basic usage
 
@@ -57,11 +57,11 @@ IconColumn::make('priority')
 
 ### Icon size
 
-Uses Bootstrap font-size utility classes:
+Takes a size class from the package stylesheet:
 
 ```php
 IconColumn::make('rating')
-    ->size('fs-4'),           // default: 'fs-5'
+    ->size('dt-icon--lg'),    // default: 'dt-icon--lg'
 ```
 
 ### Disable tooltip
