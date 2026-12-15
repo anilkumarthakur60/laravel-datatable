@@ -136,7 +136,7 @@ return [
     // page. That needs those hosts in your CSP, fails visibly on an air-gapped
     // deployment, blocks rendering for three round trips, and has been held to be
     // a GDPR violation in the EU. Opt in deliberately.
-    'icon_set' => 'material',
+    'icon_set' => 'none',
 
     // Optional per-key overrides for Material Symbols ligature names, e.g.
     // ['trash' => 'delete_forever', 'pencil' => 'edit_note'].
