@@ -18,8 +18,14 @@
     padding: 0 32px;
   }
 
-  .VPDoc .content {
-    padding: 0 32px 0 0;
+  /* Gap between the article and the "On this page" outline. */
+  .VPDoc.has-aside .content {
+    padding: 0 56px 96px 0;
+  }
+
+  .VPDoc .aside {
+    padding-left: 32px;
+    padding-right: 8px;
   }
 }
 
@@ -28,8 +34,13 @@
     padding: 0 48px;
   }
 
+  .VPDoc.has-aside .content {
+    padding-right: 80px;
+  }
+
   .VPDoc .aside {
-    padding-left: 48px;
+    padding-left: 40px;
+    padding-right: 16px;
   }
 }
 
