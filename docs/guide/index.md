@@ -9,8 +9,8 @@ It gives you a server-side table with a clean, fluent PHP API: no JavaScript con
 
 | Concern | What's included |
 |---|---|
-| **Columns** | 15 types: Text, Badge, Boolean, Date, Image, Link, Currency, Number, Color, Progress, Tags, Avatar, Icon, View |
-| **Filters** | 11 types: Text, Select, Boolean, Date Range, Multi-Select, Number Range, Relationship, Trashed, Null, Scope |
+| **Columns** | 17 types: Text, Badge, Boolean, Toggle, Date, Number, Currency, Progress, Rating, Color, Icon, Image, Avatar, Link, Tags, Count, View |
+| **Filters** | 11 types: Text, Select, Boolean, Date Range, Multi-Select, Number Range, Relationship, Relationship Multi, Trashed, Null, Scope |
 | **Actions** | Row, Bulk, Header, and ActionGroup (dropdown) |
 | **Sorting** | Single-column and multi-column (Shift+click) |
 | **Search** | Global search and per-column inline search |

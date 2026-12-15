@@ -37,8 +37,8 @@ features:
     details: Text, Select, Boolean, Date Range, Multi-Select, Number Range, Relationship, Trashed, Null, Scope, and fully custom via queryUsing().
 
   - icon: 📋
-    title: 15 Column Types
-    details: Text, Badge, Boolean, Date, Image, Link, Currency, Number, Color, Progress, Tags, Avatar, Icon, View, and more.
+    title: 17 Column Types
+    details: Text, Badge, Boolean, Toggle, Date, Number, Currency, Progress, Rating, Color, Icon, Image, Avatar, Link, Tags, Count, View.
 
   - icon: ✏️
     title: Inline Editing
