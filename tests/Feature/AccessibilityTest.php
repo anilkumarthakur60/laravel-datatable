@@ -355,6 +355,17 @@ it('wires every dropdown for assistive technology and the keyboard', function ()
         ->toContain('aria-controls="dt-');
 });
 
+it('re-places an open dropdown when a re-render wipes its inline position', function (): void {
+    $scripts = (string) file_get_contents(__DIR__ . '/../../resources/views/partials/scripts.blade.php');
+
+    // Ticking a checkbox in the column-visibility menu re-renders the component;
+    // the morph drops the inline top/left and the menu used to jump to the page edge.
+    expect($scripts)
+        ->toContain('MutationObserver')
+        ->toContain("attributeFilter: ['style']")
+        ->toContain('! menu.style.top');
+});
+
 it('gives the column-filter popover an expanded state and a dialog role', function (): void {
     $html = Livewire::test(ViewProbeTable::class)->html();
 

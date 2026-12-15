@@ -45,6 +45,29 @@
                     open: false,
                     dtAlign: align || 'end',
 
+                    /*
+                     * Placement lives in inline styles, and a Livewire re-render morphs
+                     * the DOM against server HTML that has none, so ticking a checkbox
+                     * in the menu used to reset it to `top: 0` at the page edge. Watch
+                     * the style attribute and place the menu again whenever it is open
+                     * and has lost its position.
+                     */
+                    init: function () {
+                        var self = this;
+
+                        if (typeof MutationObserver === 'undefined') {
+                            return;
+                        }
+
+                        new MutationObserver(function () {
+                            var menu = self.$refs.dtMenu;
+
+                            if (self.open && menu && ! menu.style.top) {
+                                self.dtPlace();
+                            }
+                        }).observe(this.$el, { attributes: true, attributeFilter: ['style'], subtree: true });
+                    },
+
                     dtToggle: function () {
                         this.open ? this.dtClose() : this.dtShow();
                     },
