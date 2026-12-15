@@ -116,13 +116,19 @@ trait HasExporting
     /**
      * Columns included in the export. Defaults to what is on screen, so the file
      * matches the table the user is looking at, including columns they toggled
-     * off. Override to export hidden or export-only columns.
+     * off. A column's own `->exportable()` flag wins over visibility, so a visible
+     * column can be kept out of the file and a hidden one put into it.
      *
      * @return array<int, Column>
      */
     protected function exportColumns(): array
     {
-        return $this->getVisibleColumns();
+        return array_values(array_filter(
+            $this->columns(),
+            fn (Column $column): bool => $column->isExportable(
+                ! $column->isHidden() && ! $this->isColumnHidden($column->getName()),
+            ),
+        ));
     }
 
     /**

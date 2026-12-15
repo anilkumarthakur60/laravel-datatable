@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Anil\DataTable\Tests\Fixtures\Csv;
 use Anil\DataTable\Tests\Fixtures\ExportablePostsTable;
+use Anil\DataTable\Tests\Fixtures\ExportFlagsPostsTable;
 use Anil\DataTable\Tests\Fixtures\Models\Author;
 use Anil\DataTable\Tests\Fixtures\Models\Post;
 use Anil\DataTable\Tests\Fixtures\PostsTable;
@@ -219,4 +220,14 @@ it('is renderless so the export does not re-run the paginator', function (): voi
     $attributes = (new ReflectionMethod(PostsTable::class, 'exportCsv'))->getAttributes(Renderless::class);
 
     expect($attributes)->not->toBeEmpty();
+});
+
+it('lets a column\'s exportable flag override its on-screen visibility', function (): void {
+    Post::forceCreate(['title' => 'First', 'status' => 'draft', 'views' => 7]);
+
+    $csv = Csv::bytes(Livewire::test(ExportFlagsPostsTable::class)->call('exportCsv'));
+    $rows = Csv::rows($csv);
+
+    expect($rows[0])->toBe(['Title', 'Views'])
+        ->and($rows[1])->toBe(['First', '7']);
 });
