@@ -4,12 +4,24 @@ Users can show or hide columns using the **columns toggle** dropdown in the tool
 
 ## Default visibility
 
-All columns are visible by default. Mark a column hidden at mount:
+All columns are visible by default. There are two ways to take a column out of the table:
 
 ```php
 TextColumn::make('internal_notes')
-    ->hidden(),                 // hidden initially, user can toggle it back
+    ->hidden(),                 // removed from the table entirely: the user CANNOT toggle it back
 ```
+
+`->hidden()` is for columns that are never shown (for example one that only feeds an export). To start a column
+hidden **but let the user turn it on**, seed `$hiddenColumns` from `mount()`:
+
+```php
+public function mount(): void
+{
+    $this->hiddenColumns = ['internal_notes'];   // hidden at first, toggleable from the menu
+}
+```
+
+Only columns that are toggleable can be listed; any other name is dropped.
 
 ## Prevent toggling
 
@@ -20,11 +32,14 @@ TextColumn::make('id')
     ->toggleable(false),        // never appears in the toggle dropdown
 ```
 
+The last visible column cannot be hidden, so the header is never empty.
+
 ## API
 
 ```php
-$this->hiddenColumns           // ['column_name', ...]
+$this->hiddenColumns           // ['column_name', ...] (locked: the browser cannot write it)
 $this->toggleColumn('email')   // show/hide
+$this->resetColumnVisibility() // show every column again
 $this->isColumnHidden('email') // bool
 $this->getVisibleColumns()     // Column[], only shown columns
 $this->getToggleableColumns()  // Column[]: columns that can be toggled
@@ -32,19 +47,26 @@ $this->getToggleableColumns()  // Column[]: columns that can be toggled
 
 ## Persistence
 
-Column visibility is **not** persisted to the URL by default (it's session-scoped within the Livewire component lifecycle). To persist it across sessions, override `mount()` and save/restore `$hiddenColumns` via the session or a user preference:
+A user's choice is **remembered by default**, in the session, per table class, so a page reload keeps their columns.
+It is **not** written to the URL and it is not shared between users or sessions.
 
 ```php
-public function mount(): void
-{
-    $this->hiddenColumns = session('dt_hidden_'.static::class, []);
-}
+// config/datatable.php
+'persist_column_visibility' => true,   // default; set false to forget on reload
+```
 
-public function updatedHiddenColumns(): void
+Nothing is stored when the request has no started session (an API route, say). Two instances of the same table class
+share one preference. To separate them, override `columnVisibilityKey()`:
+
+```php
+protected function columnVisibilityKey(): string
 {
-    session(['dt_hidden_'.static::class => $this->hiddenColumns]);
+    return parent::columnVisibilityKey() . '.' . $this->teamId;
 }
 ```
+
+To store the preference somewhere else, such as a user settings table, override `persistColumnVisibility()` and seed
+`$hiddenColumns` yourself in `mount()`.
 
 ## Column descriptions
 

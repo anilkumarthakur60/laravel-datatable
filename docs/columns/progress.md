@@ -19,8 +19,13 @@ Value is expected to be 0–100 by default.
 
 ```php
 ProgressColumn::make('tasks_done')
-    ->max(50),              // percentage = (value / 50) * 100
+    ->maxValue(50),         // percentage = (value / 50) * 100
 ```
+
+::: warning Not `max()`
+On every column `->max()` means "show the SQL `MAX()` of this column in the footer" (see
+[Aggregates](/features/aggregates)). The progress bar's scale is set with `maxValue()`.
+:::
 
 ### Color
 
@@ -33,7 +38,7 @@ ProgressColumn::make('progress')
 
 ```php
 ProgressColumn::make('progress')
-    ->color('auto'),
+    ->autoColor(),
 // >= 80% → success | >= 50% → info | >= 25% → warning | else → danger
 ```
 
@@ -61,18 +66,22 @@ ProgressColumn::make('progress')
 
 ### Custom label suffix
 
+The label is the **percentage** of `maxValue()` (rounded, 0 to 100) followed by the suffix, which defaults to `%`:
+
 ```php
 ProgressColumn::make('score')
-    ->max(1000)
-    ->labelSuffix(' / 1000'),
+    ->maxValue(1000)
+    ->labelSuffix(' pct'),    // a score of 750 reads "75 pct"
 ```
+
+The bar and the label always show the percentage, never the raw value. Use `->showLabel(false)` to hide it.
 
 ## Full example
 
 ```php
 ProgressColumn::make('profile_completion')
     ->label('Profile')
-    ->color('auto')
+    ->autoColor()
     ->showLabel(true)
     ->labelSuffix('%')
     ->sortable(),

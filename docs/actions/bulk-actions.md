@@ -6,6 +6,7 @@ Bulk actions appear in a highlighted bar above the table **only when rows are se
 
 ```php
 use Anil\DataTable\Actions\BulkAction;
+use Illuminate\Support\Facades\Gate;
 
 public function bulkActions(): array
 {
@@ -13,13 +14,15 @@ public function bulkActions(): array
         BulkAction::make('export_selected')
             ->label('Export Selected')
             ->icon('download')
-            ->class('btn btn-sm btn-outline-primary')
+            ->class('dt-btn dt-btn--sm dt-btn--outline')
+            ->can('export', passRow: false)
             ->action('exportSelected'),
 
         BulkAction::make('delete_selected')
             ->label('Delete Selected')
             ->icon('trash')
-            ->class('btn btn-sm btn-danger')
+            ->class('dt-btn dt-btn--sm dt-btn--danger')
+            ->can('deleteAny', passRow: false)
             ->action('bulkDelete')
             ->confirm('Delete all selected records?'),
     ];
@@ -27,23 +30,37 @@ public function bulkActions(): array
 
 public function exportSelected(array $ids): void
 {
-    // $ids = ['1', '3', '7', ...]
-    // handle export...
+    // $ids = ['1', '3', '7', ...]: only ids the table's own query() returns,
+    // capped at `datatable.max_bulk_rows`.
 }
 
 public function bulkDelete(array $ids): void
 {
-    Item::whereIn('id', $ids)->delete();
-    $this->deselectAll();
+    // This is a public Livewire method, so the browser can call it directly with
+    // any argument. Re-read the selection through query() and authorize each row.
+    $items = $this->query()->whereKey($this->resolveSelectedIdsInScope())->get();
+
+    $items->each(fn (Item $item) => Gate::authorize('delete', $item));
+
+    $items->each->delete();
 }
 ```
 
+::: warning The ids you receive are scoped, the method is still public
+When a bulk action is dispatched from the bar, `$ids` is the selection re-resolved through `query()`
+and capped by `max_bulk_rows`. The handler itself is an ordinary public method, though, so a direct call
+skips all of that. Use `resolveSelectedIdsInScope()` (or `$this->query()`) inside it, and authorize.
+:::
+
 ## Using a closure instead of a Livewire method
+
+A closure is not a public endpoint: it only runs through the dispatcher, after the action's authorization has been
+checked and the selection re-resolved through `query()`. That makes it the safer choice for simple operations.
 
 ```php
 BulkAction::make('mark_read')
     ->label('Mark as Read')
-    ->actionUsing(fn (array $ids) => Notification::whereIn('id', $ids)->update(['read_at' => now()])),
+    ->actionUsing(fn (array $ids) => Notification::whereIn('id', $ids)->update(['read_at' => now()])), // $ids are already scoped
 ```
 
 ## Deselect after action

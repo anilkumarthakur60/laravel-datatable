@@ -192,15 +192,19 @@ return [
 Most config values can also be overridden per-component by setting public properties or overriding methods:
 
 ```php
+use Livewire\Attributes\Locked;
+
 class OrderDataTable extends DataTableComponent
 {
     // Override default per-page
     public int $perPage = 25;
 
-    // Override export filename
+    // Override export filename (locked: the browser must not change it)
+    #[Locked]
     public string $exportFilename = 'orders';
 
-    // Enable query caching for this component only
+    // Enable query caching for this component only (locked: see the warning below)
+    #[Locked]
     public bool $cacheEnabled = true;
 
     // Custom per-page options
@@ -210,3 +214,9 @@ class OrderDataTable extends DataTableComponent
     }
 }
 ```
+
+::: warning Repeat `#[Locked]` on locked properties
+Several properties are `#[Locked]` so the browser cannot write them: `$cacheEnabled`, `$exportFilename`,
+`$showAggregates`, `$hiddenColumns` and `$expandedRows`, among others. **A property you redeclare in your class loses the
+attribute**, so repeat `#[Locked]` as above. A bare `public bool $cacheEnabled = true;` can be changed from the browser.
+:::

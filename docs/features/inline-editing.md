@@ -36,61 +36,75 @@ public function model(): string
 ## How it works
 
 1. The user clicks an editable cell: Livewire shows a text `<input>` pre-filled with the current value.
-2. They type a new value and press **Enter** (or click the ✓ button) to save, or **Escape** (or ✗) to cancel.
-3. `saveInlineEdit()` finds the row by its primary key, verifies the column is in `$fillable`, and calls `$model->update([$column => $value])`.
-4. The table re-renders showing the updated value.
-
-## Validation
-
-Override `validateInlineEdit()` to add rules before saving:
-
-```php
-protected function validateInlineEdit(string $column, string $value): void
-{
-    match ($column) {
-        'email'    => validator(['email' => $value], ['email' => 'required|email|unique:users,email'])->validate(),
-        'quantity' => validator(['quantity' => $value], ['quantity' => 'required|integer|min:0'])->validate(),
-        default    => null,
-    };
-}
-```
-
-Validation errors automatically surface in the cell without saving.
+2. They type a new value and press **Enter** to save or **Escape** to cancel.
+3. `saveInlineEdit()` then:
+   - checks the column is still a declared `->editable()` column of this table,
+   - **re-reads the row through `query()`**, so an edit can never reach a record the table would not display,
+   - calls your `authorizeInlineEdit()` hook,
+   - checks the column is `$fillable` on the model (a second layer, kept on purpose),
+   - saves with `$model->update([$column => $value])`. An empty string becomes `null` for numeric and date casts.
+4. The table re-renders, the query cache is invalidated and the browser event `datatable:inline-edit-saved`
+   is dispatched with `rowId`, `column` and `value`.
 
 ## Authorization
 
-Override `authorizeInlineEdit()` to gate edits:
+`authorizeInlineEdit()` is **a no-op by default**, so you must implement it for any table with an editable column.
+It receives the **scoped model** (already re-read through `query()`) and the column name, and signals denial by throwing:
 
 ```php
-protected function authorizeInlineEdit(string $column, mixed $rowId): void
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+
+protected function authorizeInlineEdit(Model $row, string $column): void
 {
-    $this->authorize('update', Product::findOrFail($rowId));
+    Gate::authorize('update', $row);
+
+    // Or decide per column:
+    // abort_unless($column !== 'price' || auth()->user()->can('editPrices'), 403);
 }
 ```
 
-Throws `AuthorizationException` if the user lacks permission.
+Because the row is passed in, there is no need to load it again, and loading it yourself with
+`Product::findOrFail($id)` would skip the table's tenancy scope. A thrown `AuthorizationException` becomes a 403 and nothing is written.
 
-## Post-save hook
+## Validation
+
+There is no dedicated validation hook, and the cell does not display validation messages. The value is written
+through the model, so lean on `$fillable`, casts, mutators and database constraints. To reject a value, throw
+before the write from `authorizeInlineEdit()`; nothing is saved when it throws:
 
 ```php
-protected function afterInlineEdit(mixed $row, string $column, string $value): void
+protected function authorizeInlineEdit(Model $row, string $column): void
 {
-    activity()->on($row)->log("Updated {$column} to {$value}");
+    Gate::authorize('update', $row);
+
+    if ($column === 'quantity') {
+        validator(['quantity' => $this->editingValue], ['quantity' => 'required|integer|min:0'])->validate();
+    }
 }
+```
+
+## Reacting to a save
+
+Listen for the browser event, or for the Livewire event in another component:
+
+```blade
+<div x-on:datatable:inline-edit-saved.window="console.log($event.detail)"></div>
 ```
 
 ## Column restrictions
 
-Only columns listed in the model's `$fillable` array can be edited. Attempting to edit a non-fillable column throws a `DataTableException`:
+- Only columns you mark `->editable()` can be edited. Hiding a column does not change that, and a column that was never
+  declared editable cannot be written even if the browser asks for it.
+- The column must also be `$fillable` on the model. Otherwise a `DataTableException` is thrown:
 
 ```
 Column [price] is not fillable on [App\Models\Product].
 ```
 
+Mark a column `editable()` only if writing it from the browser is genuinely acceptable.
+
 ## Styling
 
-Editable cells get a subtle underline on hover. Inject custom CSS via `additionalStyles()` or override the `datatable::columns.text` partial.
-
-```php
-// resources/views/vendor/datatable/columns/text.blade.php
-```
+Editable cells carry the `dt-editable` class and a pencil icon (`dt-edit-icon`). Restyle them in your own CSS, or
+publish the views with `--tag=datatable-views` and edit `resources/views/vendor/datatable/partials/body-cell.blade.php`.

@@ -14,6 +14,8 @@ TextFilter::make('name')           // filter key (used in activeFilters array)
     ->queryUsing(fn ($query, $value) => $query->whereFullText('bio', $value))
 ```
 
+A column can also carry its own filter in its header: see [Inline Column Filters](/features/inline-filters).
+
 ## Filter types
 
 | Type | Best for |
@@ -25,6 +27,7 @@ TextFilter::make('name')           // filter key (used in activeFilters array)
 | [MultiSelectFilter](/filters/multi-select) | Multiple values via `whereIn` |
 | [NumberRangeFilter](/filters/number-range) | Min / Max numeric range |
 | [RelationshipFilter](/filters/relationship) | Dropdown populated from a related model |
+| [RelationshipMultiFilter](/filters/relationship-multi) | Multi-select populated from a related model |
 | [TrashedFilter](/filters/trashed) | SoftDeletes, with trashed / only trashed |
 | [NullFilter](/filters/null) | `whereNull` / `whereNotNull` |
 | [ScopeFilter](/filters/scope) | Apply a named Eloquent scope |

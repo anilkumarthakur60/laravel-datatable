@@ -14,7 +14,7 @@ public function actions(): array
         RowAction::make('view')
             ->label('View')
             ->icon('eye')
-            ->class('btn btn-sm btn-outline-secondary')
+            ->class('dt-btn dt-btn--sm dt-btn--outline')
             ->route('orders.show'),
 
         ActionGroup::make('more')
@@ -47,7 +47,7 @@ public function actions(): array
 
 ```php
 ActionGroup::make('options')
-    ->class('btn btn-sm btn-outline-secondary dropdown-toggle'),
+    ->class('dt-btn dt-btn--sm dt-btn--outline'),
 ```
 
 ### Conditional visibility

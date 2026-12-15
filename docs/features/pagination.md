@@ -53,9 +53,13 @@ All search / filter / sort updates call `resetPage()` internally.
 Call it yourself after programmatic data changes:
 
 ```php
-public function applyBulkApprove(array $ids): void
+public function applyBulkApprove(): void
 {
-    Order::whereIn('id', $ids)->update(['status' => 'approved']);
+    $orders = $this->query()->whereKey($this->resolveSelectedIdsInScope())->get();
+
+    $orders->each(fn (Order $order) => Gate::authorize('approve', $order));
+    $orders->each->update(['status' => 'approved']);
+
     $this->deselectAll();
     $this->resetPage();   // jump back to page 1
 }

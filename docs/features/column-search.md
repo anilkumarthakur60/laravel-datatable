@@ -1,6 +1,6 @@
 # Column Search
 
-Per-column inline search inputs rendered in a second header row inside `<thead>`. Each input applies a `LIKE` constraint only on its own column.
+Per-column search, opened from a **funnel button in each column header**. The search applies a `LIKE` constraint to that column only.
 
 ## Enabling per-column search
 
@@ -9,13 +9,15 @@ Mark any column with `->columnSearchable()`:
 ```php
 TextColumn::make('name')
     ->searchable()           // global search
-    ->columnSearchable(),    // + per-column input in thead
+    ->columnSearchable(),    // + a funnel button in the header
 
 TextColumn::make('email')
     ->columnSearchable(),
 ```
 
-When at least one column is `columnSearchable`, a second `<tr>` appears in the `<thead>` with inputs below each matching header.
+Each such column gets a funnel button in its header that opens a small popover with a text field. While a search is active the funnel turns solid and a badge shows the term, with a clear button. To pick from known values instead of typing, see [Inline Column Filters](/features/inline-filters).
+
+Only columns declared `columnSearchable()` can be searched this way; keys that arrive from the URL or the browser for any other column are ignored.
 
 ## Relationship columns
 
@@ -29,8 +31,8 @@ TextColumn::make('company.name')
 
 ## Clearing column search
 
-- Individual: click the **×** button next to the column input.
-- All at once: click the **Col. Search** button in the toolbar (visible when any column search is active).
+- Individual: click the **×** in the badge next to the funnel, or **Clear** in the popover.
+- All at once: click the **Column search** button (with the clear icon) in the toolbar, shown while any column search is active.
 - Programmatically:
 
 ```php

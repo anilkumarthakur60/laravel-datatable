@@ -17,6 +17,7 @@ This creates `app/Livewire/DataTables/UserDataTable.php`.
 
 namespace App\Livewire\DataTables;
 
+use Anil\DataTable\Actions\BulkAction;
 use Anil\DataTable\Actions\HeaderAction;
 use Anil\DataTable\Actions\RowAction;
 use Anil\DataTable\Columns\BadgeColumn;
@@ -27,6 +28,8 @@ use Anil\DataTable\Filters\SelectFilter;
 use Anil\DataTable\Filters\TextFilter;
 use Anil\DataTable\Livewire\DataTableComponent;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Gate;
 
 class UserDataTable extends DataTableComponent
 {
@@ -35,9 +38,16 @@ class UserDataTable extends DataTableComponent
         return User::class;
     }
 
+    /**
+     * The authorization boundary. Put your tenancy and ownership scopes here:
+     * every row action, bulk action and inline edit re-reads its target through
+     * this query, so an id from the browser can never reach a row the table
+     * would not show.
+     */
     public function query(): Builder
     {
         return User::query()->with('roles');
+        // e.g. ->where('team_id', auth()->user()->team_id)
     }
 
     public function columns(): array
@@ -94,13 +104,15 @@ class UserDataTable extends DataTableComponent
             RowAction::make('edit')
                 ->label('Edit')
                 ->icon('pencil')
-                ->class('btn btn-sm btn-outline-primary')
+                ->class('dt-btn dt-btn--sm dt-btn--outline')
+                ->can('update')                       // UserPolicy::update(), checked at render AND dispatch
                 ->action('editUser'),
 
             RowAction::make('delete')
                 ->label('Delete')
                 ->icon('trash')
-                ->class('btn btn-sm btn-outline-danger')
+                ->class('dt-btn dt-btn--sm dt-btn--danger')
+                ->can('delete')
                 ->action('deleteUser')
                 ->confirm('Delete this user?', 'This cannot be undone.'),
         ];
@@ -112,7 +124,8 @@ class UserDataTable extends DataTableComponent
             HeaderAction::make('create')
                 ->label('New User')
                 ->icon('plus-lg')
-                ->class('btn btn-primary btn-sm')
+                ->class('dt-btn dt-btn--sm dt-btn--primary')
+                ->authorize(fn () => auth()->user()?->can('create', User::class) ?? false)
                 ->action('createUser'),
         ];
     }
@@ -123,34 +136,50 @@ class UserDataTable extends DataTableComponent
             BulkAction::make('delete_selected')
                 ->label('Delete Selected')
                 ->icon('trash')
-                ->class('btn btn-sm btn-danger')
+                ->class('dt-btn dt-btn--sm dt-btn--danger')
+                ->can('deleteAny', passRow: false)    // a bulk action has no single row to pass
                 ->action('bulkDelete')
                 ->confirm('Delete all selected users?'),
         ];
     }
 
     // ── Action handlers ───────────────────────────────────────────────────────
+    //
+    // Handlers are public Livewire methods, so the browser can call them
+    // directly, skipping the button and its ->can() check. Authorize inside them.
 
     public function createUser(): void
     {
+        Gate::authorize('create', User::class);
+
         $this->redirect(route('users.create'));
     }
 
-    public function editUser(int $id): void
+    // Type-hinting the model opts in to receiving the row that was already
+    // re-read through query(), instead of a raw id.
+    public function editUser(User $user): void
     {
-        $this->redirect(route('users.edit', $id));
+        Gate::authorize('update', $user);
+
+        $this->redirect(route('users.edit', $user));
     }
 
-    public function deleteUser(int $id): void
+    public function deleteUser(User $user): void
     {
-        User::findOrFail($id)->delete();
+        Gate::authorize('delete', $user);
+
+        $user->delete();
         $this->dispatch('notify', message: 'User deleted.');
     }
 
-    public function bulkDelete(array $ids): void
+    public function bulkDelete(): void
     {
-        User::whereIn('id', $ids)->delete();
-        $this->deselectAll();
+        // Never trust the argument: re-read the selection through query().
+        $users = $this->query()->whereKey($this->resolveSelectedIdsInScope())->get();
+
+        $users->each(fn (User $user) => Gate::authorize('delete', $user));
+
+        $users->each->delete();
     }
 }
 ```
@@ -194,4 +223,4 @@ Running this gives you a table with:
 - Add [aggregates](/features/aggregates): `->sum()` on a column for a totals footer
 - Add [inline editing](/features/inline-editing): `->editable()` on a column
 - Add [expandable rows](/features/expandable-rows): override `getExpandedContent()`
-- Add [query caching](/features/query-caching): set `$cacheEnabled = true`
+- Add [query caching](/features/query-caching) with `cache_enabled` in the config

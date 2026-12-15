@@ -93,7 +93,10 @@ Apply a CSS class to the whole row based on the row's data:
 | [CurrencyColumn](/columns/currency) | Monetary values with symbol and formatting |
 | [NumberColumn](/columns/number) | Numeric values with separators, prefix, suffix |
 | [ColorColumn](/columns/color) | Hex color swatch + code |
-| [ProgressColumn](/columns/progress) | Progress bar (0–100 or custom max) |
+| [ProgressColumn](/columns/progress) | Progress bar (0–100 or custom `maxValue()`) |
+| [RatingColumn](/columns/rating) | Star rating with half stars |
+| [CountColumn](/columns/count) | Related-record count as a badge (adds `withCount()` for you) |
+| [ToggleColumn](/columns/toggle) | On/off switch that calls a component method |
 | [TagsColumn](/columns/tags) | Comma-separated or array value as badge chips |
 | [AvatarColumn](/columns/avatar) | Image with generated initials fallback |
 | [IconColumn](/columns/icon) | Map values to icons with colors |
