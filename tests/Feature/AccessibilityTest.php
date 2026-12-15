@@ -350,6 +350,8 @@ it('wires every dropdown for assistive technology and the keyboard', function ()
         ->toContain('x-ref="dtTrigger"')
         ->toContain('x-ref="dtMenu"')
         ->toContain('dtKeydown($event)')
+        ->toContain('x-on:resize.window="open && dtPlace()"')
+        ->toContain('x-on:scroll.window.capture.passive="open && dtPlace()"')
         ->toContain('keydown.escape.prevent.stop="dtClose()"')
         ->toContain(':aria-expanded="open ? \'true\' : \'false\'"')
         ->toContain('aria-controls="dt-');

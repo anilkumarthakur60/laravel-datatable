@@ -25,6 +25,8 @@
         x-data="dtDropdown('end')"
         x-on:keydown.escape.prevent.stop="dtClose()"
         x-on:keydown="dtKeydown($event)"
+        x-on:resize.window="open && dtPlace()"
+        x-on:scroll.window.capture.passive="open && dtPlace()"
     >
         <button
             type="button"
