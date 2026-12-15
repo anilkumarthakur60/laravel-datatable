@@ -2,14 +2,14 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   base: '/datatable/',
-  title: 'Anil DataTable',
+  title: 'DataTable for Laravel',
   description: 'Advanced Livewire DataTable package for Laravel: server-side pagination, multi-sort, filtering, bulk actions, inline editing, exports, and more.',
   lang: 'en-US',
 
   head: [
     ['meta', { name: 'theme-color', content: '#3b82f6' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Anil DataTable' }],
+    ['meta', { property: 'og:title', content: 'DataTable for Laravel' }],
     ['meta', { property: 'og:description', content: 'Advanced Livewire DataTable for Laravel' }],
   ],
 
@@ -130,7 +130,7 @@ export default defineConfig({
 
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © 2024 Anil Kumar',
+      copyright: 'Copyright © 2026 Anil Kumar Thakur',
     },
 
     search: {

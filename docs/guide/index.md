@@ -1,6 +1,6 @@
 # Introduction
 
-**Anil DataTable** is a feature-rich Livewire 4 DataTable package for Laravel 13+.  
+**DataTable for Laravel** is a feature-rich Livewire 4 DataTable package for Laravel 13+.  
 It gives you a server-side table with a clean, fluent PHP API: no JavaScript configuration required.
 
 ## What it provides
