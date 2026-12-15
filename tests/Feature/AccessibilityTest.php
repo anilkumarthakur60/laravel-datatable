@@ -544,3 +544,11 @@ it('fills in the size placeholder in the import help text', function (): void {
         ->toContain('max 5 MB')
         ->not->toContain(':size');
 });
+
+it('does not show the search-box spinner when the filters panel is opened', function (): void {
+    $view = (string) file_get_contents(__DIR__ . '/../../resources/views/datatable.blade.php');
+
+    preg_match("/\\\$dtSearchTargets = '([^']+)'/", $view, $m);
+
+    expect(explode(',', $m[1]))->not->toContain('toggleFilters')->toContain('search');
+});

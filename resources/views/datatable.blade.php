@@ -107,7 +107,8 @@
      * deliberately has no wire:target, which in Livewire means "any request for
      * this component" (finding L9).
      */
-    $dtSearchTargets = 'search,perPage,sortBy,addMultiSort,activeFilters,toggleFilters,resetFilters,columnSearch,columnFilters,toggleColumn,gotoPage,nextPage,previousPage';
+    // toggleFilters is absent on purpose: opening the panel does not change the rows, so it gets no spinner.
+    $dtSearchTargets = 'search,perPage,sortBy,addMultiSort,activeFilters,resetFilters,columnSearch,columnFilters,toggleColumn,gotoPage,nextPage,previousPage';
 @endphp
 
 <div
