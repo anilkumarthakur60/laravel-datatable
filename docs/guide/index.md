@@ -1,7 +1,9 @@
 # Introduction
 
-**DataTable for Laravel** is a feature-rich Livewire 4 DataTable package for Laravel 13+.  
+**DataTable for Laravel** is a feature-rich Livewire 4 DataTable package for Laravel 12 and 13.  
 It gives you a server-side table with a clean, fluent PHP API: no JavaScript configuration required.
+
+![DataTable for Laravel: avatars, badges, progress bars, bulk selection, search, filters and row actions](/screenshot.png)
 
 ## What it provides
 
