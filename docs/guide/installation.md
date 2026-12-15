@@ -54,8 +54,8 @@ The package renders Bootstrap 5 HTML. Make sure your layout includes Bootstrap C
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
-::: info CDN vs. npm
-Using npm (`npm install bootstrap bootstrap-icons`) and importing via Vite is equally fine. The package itself doesn't bundle any CSS or JS: it relies on whatever Bootstrap is already in your project.
+::: info CDN vs. package manager
+Installing with pnpm (`pnpm add bootstrap bootstrap-icons`) and importing via Vite is equally fine. The package itself doesn't bundle any CSS or JS: it relies on whatever Bootstrap is already in your project.
 :::
 
 ## 4. Verify
