@@ -46,6 +46,7 @@ export default defineConfig({
             { text: 'Quick Start', link: '/guide/quick-start' },
             { text: 'Configuration', link: '/guide/configuration' },
             { text: 'Artisan Commands', link: '/guide/artisan' },
+            { text: 'AI Assistants & MCP', link: '/guide/ai' },
             { text: 'Localization', link: '/guide/localization' },
             { text: 'Upgrade Guide', link: '/guide/upgrade' },
           ],

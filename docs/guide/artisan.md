@@ -59,3 +59,23 @@ The component tag is derived by converting the class name to `kebab-case` with t
 |---|---|
 | `UserDataTable` | `<livewire:data-tables.user-data-table />` |
 | `Admin/UsersDataTable` | `<livewire:data-tables.admin.users-data-table />` |
+
+## datatable:install-ai
+
+Install the `datatable` skill, a subagent, an instructions block and the MCP server config for
+Claude Code, Cursor, GitHub Copilot and `AGENTS.md` readers:
+
+```bash
+php artisan datatable:install-ai [--target=claude,agents] [--force]
+```
+
+## datatable:mcp
+
+Serve a Model Context Protocol server over stdio so an AI agent can inspect and audit your tables:
+
+```bash
+php artisan datatable:mcp [--in-process] [--timeout=60]
+```
+
+Both are covered in full on the [AI Assistants & MCP](/guide/ai) page.
+
